@@ -1541,7 +1541,6 @@ a.button:hover {
   transform: translateY(30px);
 }
 
-
 @media screen and (max-width: 1024px) {
   .about__image {
     max-width: 400px;
@@ -1836,6 +1835,10 @@ dd {
 }
 
 @media screen and (max-width: 767px) {
+  .contact__card-image {
+    height: auto;
+  }
+
   .contact-map__block {
     padding: 3rem 1rem;
   }
