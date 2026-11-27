@@ -1,6 +1,6 @@
 # Integrate Therapy
 
-![HTML](./tech/html.png) ![CSS](./tech/css.png) ![Typescript](./tech/typescript.png) ![React](./tech/react.png) ![Jest](./tech/jest.png) ![Claude](./tech/claude.png) ![VSCode](./tech/vscode.png) ![Vercel](./tech/vercel.png) ![NextJS](./tech/next.png)
+![HTML](./tech/html.png) ![CSS](./tech/css.png) ![Typescript](./tech/typescript.png) ![React](./tech/react.png) ![Jest](./tech/jest.png) ![Claude](./tech/claude.png) ![VSCode](./tech/vscode.png) ![Vercel](./tech/vercel.png) ![NextJS](./tech/next.png) ![ESLint](./tech/eslint.png)
 
 ## Introduction
 
