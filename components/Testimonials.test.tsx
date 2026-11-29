@@ -14,7 +14,7 @@ const activeNumber = () =>
   ) + 1
 
 function liveRegion() {
-  const region = screen.getByRole('region', { name: 'Client testimonials' })
+  const region = screen.getByRole('region', { name: 'Testimonials' })
   const live = region.querySelector('[aria-live="polite"]')
   if (!live) throw new Error('aria-live region not found')
   return live

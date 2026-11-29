@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 export const ROTATION_INTERVAL_MS = 15000
 
@@ -10,6 +10,7 @@ type TestimonialsProps = {
 
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const count = testimonials.length
+  const headingId = useId()
   const [currentIndex, setCurrentIndex] = useState(0)
   // Bumped on each click so the timer restarts even when the current testimonial is reselected.
   const [manualNavigations, setManualNavigations] = useState(0)
@@ -32,9 +33,11 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
   const showPreviousTestimonial = () => goTo(currentIndex - 1)
 
   return (
-    <section className="block block--grey" aria-label="Client testimonials">
+    <section className="block block--grey" aria-labelledby={headingId}>
       <div className="container testimonials__container">
-        <h2 className="block__header">Testimonials</h2>
+        <h2 id={headingId} className="block__header">
+          Testimonials
+        </h2>
 
         <div aria-live="polite" aria-atomic="true" className="sr-only">
           {testimonials[currentIndex]}

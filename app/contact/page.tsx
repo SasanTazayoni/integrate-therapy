@@ -57,8 +57,8 @@ export default function Contact() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
       <section className="block block--grey block--top-condensed" aria-labelledby="contact-intro">
-        <h1 id="contact-intro">Contact Me</h1>
         <div className="container">
+          <h1 id="contact-intro">Contact Me</h1>
           <ContactCard />
 
           <section className="container--white contact__fees-card" aria-labelledby="fees-section">
