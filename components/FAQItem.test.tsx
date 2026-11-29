@@ -2,30 +2,33 @@ import { describe, test, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import FAQItem from './FAQItem'
 
+const question = 'How long is a session?'
+const answer = 'Each session lasts 50 minutes.'
+
+// FAQItem is a group within the FAQ page's <dl>, so render it inside one here too.
+function renderItem() {
+  return render(
+    <dl>
+      <FAQItem question={question} answer={answer} />
+    </dl>,
+  )
+}
+
 describe('FAQItem Component', () => {
-  const questionText = 'What is your refund policy?'
-  const answerText = 'We offer a 30-day money-back guarantee.'
-
-  test('renders question correctly', () => {
-    render(<FAQItem question={questionText} answer={answerText} />)
-
-    const questionElement = screen.getByText(questionText)
-    expect(questionElement).toBeInTheDocument()
+  test('renders the question as a term', () => {
+    renderItem()
+    expect(screen.getByRole('term')).toHaveTextContent(`Q: ${question}`)
   })
 
-  test('renders answer correctly', () => {
-    render(<FAQItem question={questionText} answer={answerText} />)
-
-    const answerElement = screen.getByText(answerText)
-    expect(answerElement).toBeInTheDocument()
+  test('renders the answer as its definition', () => {
+    renderItem()
+    expect(screen.getByRole('definition')).toHaveTextContent(`A: ${answer}`)
   })
 
-  test('renders ReactNode as answer', () => {
-    const answerNode = <span data-testid="custom-answer">Custom Answer</span>
-    render(<FAQItem question={questionText} answer={answerNode} />)
-
-    const customAnswer = screen.getByTestId('custom-answer')
-    expect(customAnswer).toBeInTheDocument()
-    expect(customAnswer).toHaveTextContent('Custom Answer')
+  test('groups the question and answer in one styled item', () => {
+    const { container } = renderItem()
+    const item = container.querySelector('dl > .faq__item')
+    expect(item?.querySelector('dt')).toBeInTheDocument()
+    expect(item?.querySelector('dd')).toBeInTheDocument()
   })
 })

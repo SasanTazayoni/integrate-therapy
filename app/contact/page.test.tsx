@@ -44,6 +44,15 @@ describe('Contact page', () => {
     expect(screen.getByTitle(/map showing the location/i)).toBeInTheDocument()
   })
 
+  // Sections named by their headings show up as landmarks screen-reader users can jump to.
+  test('exposes the Fees and Cancellation Policy cards as named regions', () => {
+    render(<Contact />)
+    expect(screen.getByRole('region', { name: 'Fees' })).toHaveTextContent(SESSION_FEE)
+    expect(screen.getByRole('region', { name: 'Cancellation Policy' })).toHaveTextContent(
+      CANCELLATION_NOTICE,
+    )
+  })
+
   test('JSON-LD address and opening hours match the site config', () => {
     render(<Contact />)
     const schema = readSchema()

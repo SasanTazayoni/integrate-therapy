@@ -47,7 +47,7 @@ export default function ContactCard() {
           <Image
             className="contact__card-image"
             src="/images/contactpic.jpeg"
-            alt="Picture of Simon Burgess, therapist"
+            alt="Simon Burgess, therapist"
             width={427}
             height={529}
           />

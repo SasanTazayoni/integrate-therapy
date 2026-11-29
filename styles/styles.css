@@ -457,13 +457,6 @@ a.button:hover {
   padding: 1rem 0;
 }
 
-.container--large {
-  max-width: 95vw;
-  margin: 3rem auto;
-  border: 2px solid var(--color-border);
-  border-radius: 5px;
-}
-
 .container__buttons {
   align-items: center;
   color: #000;
@@ -484,12 +477,6 @@ a.button:hover {
   justify-content: center;
   gap: 1rem;
   margin: 4rem 0;
-}
-
-@media screen and (min-width: 768px) {
-  .container--large {
-    max-width: 85vw;
-  }
 }
 
 @media screen and (max-width: 1024px) {
@@ -1438,6 +1425,47 @@ a.button:hover {
 
 .faq__list {
   text-align: left;
+  margin: 0;
+}
+
+/*
+ * One question-and-answer group inside the page's single <dl>. It reproduces the look of the
+ * two boxes each FAQ used to be wrapped in (a bordered outer box and a white inner box):
+ * - left border = outer 2px border + inner left border (5px, narrowing on smaller screens)
+ * - vertical padding = inner box padding (1rem) + the margin each one-item <dl> had (1em)
+ */
+.faq__item {
+  max-width: 95vw;
+  margin: 3rem auto;
+  border: 2px solid var(--color-border);
+  border-left-width: 7px;
+  border-radius: 5px;
+  background: var(--color-block--white);
+  padding: calc(1rem + 1em) 0;
+}
+
+@media screen and (min-width: 768px) {
+  .faq__item {
+    max-width: 85vw;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .faq__item {
+    border-left-width: 6px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .faq__item {
+    border-left-width: 5px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .faq__item {
+    border-left-width: 4px;
+  }
 }
 
 dt {

@@ -1,4 +1,4 @@
-export const services = [
+export const services: readonly string[] = [
   'Anxiety and Panic Disorders',
   'Depression and Low Mood',
   'Stress and Burnout',

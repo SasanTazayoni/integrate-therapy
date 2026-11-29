@@ -56,7 +56,7 @@ describe('ContactCard Component', () => {
 
   test('renders the contact image with correct src and alt', () => {
     render(<ContactCard />)
-    const image = screen.getByAltText(/Picture of Simon Burgess/i)
+    const image = screen.getByAltText('Simon Burgess, therapist')
     expect(image).toHaveAttribute('src', '/images/contactpic.jpeg')
   })
 })

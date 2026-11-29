@@ -61,7 +61,7 @@ export default function Contact() {
         <div className="container">
           <ContactCard />
 
-          <div className="container--white contact__fees-card" aria-labelledby="fees-section">
+          <section className="container--white contact__fees-card" aria-labelledby="fees-section">
             <h2 id="fees-section" className="block__header">
               Fees
             </h2>
@@ -69,9 +69,9 @@ export default function Contact() {
               <strong>Individuals:</strong>{' '}
               {`${SESSION_FEE} per session (${SESSION_LENGTH_MINUTES} minutes)`}
             </p>
-          </div>
+          </section>
 
-          <div
+          <section
             className="container--white contact__cancellation-card"
             aria-labelledby="cancellation-section"
           >
@@ -84,7 +84,7 @@ export default function Contact() {
               need to cancel or change an appointment, please contact me with the details provided
               above.
             </p>
-          </div>
+          </section>
         </div>
       </section>
 

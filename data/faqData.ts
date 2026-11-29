@@ -5,7 +5,13 @@ import {
   SESSION_LENGTH_MINUTES,
 } from '@/lib/siteConfig'
 
-export const faqData = [
+export type FaqEntry = {
+  question: string
+  /** Plain text: answers are also published as structured data for search engines. */
+  answer: string
+}
+
+export const faqData: readonly FaqEntry[] = [
   {
     question: 'What are the fees?',
     answer: `${SESSION_FEE} per session.`,

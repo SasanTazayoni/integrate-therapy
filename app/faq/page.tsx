@@ -33,11 +33,11 @@ export default function FAQ() {
       <section className="block block--grey block--top-condensed" aria-labelledby="faq-title">
         <h1 id="faq-title">Frequently Asked Questions</h1>
 
-        <div className="faq__list">
+        <dl className="faq__list">
           {faqData.map((faq) => (
             <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
           ))}
-        </div>
+        </dl>
 
         <div className="grid grid--1x2 container__buttons">
           <LinkButton href="/">Home</LinkButton>
