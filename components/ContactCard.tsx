@@ -1,5 +1,12 @@
 import Image from 'next/image'
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from '@/lib/siteConfig'
+import {
+  ADDRESS_ONE_LINE,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  OFFICE_HOURS,
+  formatOfficeHours,
+} from '@/lib/siteConfig'
 
 export default function ContactCard() {
   return (
@@ -21,10 +28,18 @@ export default function ContactCard() {
                 {CONTACT_PHONE_DISPLAY}
               </a>
             </p>
+            <p>
+              <strong>Address:</strong>{' '}
+              <span className="contact__strong" data-testid="contact-address">
+                {ADDRESS_ONE_LINE}
+              </span>
+            </p>
             <h3>Office hours:</h3>
             <ul>
-              <li>Tuesday - Wednesday: 9AM - 9PM</li>
-              <li>Friday: 9AM - 12PM</li>
+              {OFFICE_HOURS.map((hours) => {
+                const text = formatOfficeHours(hours)
+                return <li key={text}>{text}</li>
+              })}
             </ul>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { buildMetadata } from '@/lib/metadata'
+import { CONTACT_EMAIL } from '@/lib/siteConfig'
 
 export const metadata = buildMetadata({
   title: 'Cookie Policy and Third-Party Cookies',
@@ -64,7 +65,7 @@ export default function CookiePolicy() {
             <h2 id="cookie-contact">Contact</h2>
             <p>
               If you have any questions about this policy, please contact us at{' '}
-              <a href="mailto:info@integratetherapy.co.uk">info@integratetherapy.co.uk</a>.
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </section>
         </div>

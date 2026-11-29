@@ -1,4 +1,11 @@
 import { buildMetadata } from '@/lib/metadata'
+import {
+  CANCELLATION_NOTICE,
+  CANCELLATION_NOTICE_HOURS,
+  CONTACT_EMAIL,
+  SESSION_FEE,
+  SESSION_LENGTH_MINUTES,
+} from '@/lib/siteConfig'
 
 export const metadata = buildMetadata({
   title: 'Terms & Conditions for Therapy Sessions',
@@ -26,15 +33,16 @@ export default function Terms() {
             <h2 id="terms-services">Services</h2>
             <p>
               Integrate Therapy provides individual psychotherapy sessions delivered either in
-              person or online via a secure video platform. Sessions are 50 minutes in duration.
+              person or online via a secure video platform. Sessions are {SESSION_LENGTH_MINUTES}{' '}
+              minutes in duration.
             </p>
           </section>
 
           <section aria-labelledby="terms-fees">
             <h2 id="terms-fees">Fees</h2>
             <p>
-              The fee for an individual session is <strong>£85</strong>. Payment is due at the end
-              of each session and can be made by bank transfer or card.
+              The fee for an individual session is <strong>{SESSION_FEE}</strong>. Payment is due at
+              the end of each session and can be made by bank transfer or card.
             </p>
             <p>
               Fees are subject to review. You will be given a minimum of one month&apos;s notice of
@@ -46,8 +54,8 @@ export default function Terms() {
             <h2 id="terms-cancellation">Cancellation Policy</h2>
             <p>
               If you need to cancel or reschedule a session, please provide at least{' '}
-              <strong>two working days (48 hours)</strong> notice. Cancellations made with less than
-              48 hours notice will be charged the full session fee.
+              <strong>{CANCELLATION_NOTICE}</strong> notice. Cancellations made with less than{' '}
+              {CANCELLATION_NOTICE_HOURS} hours notice will be charged the full session fee.
             </p>
             <p>
               In the event that the Therapist needs to cancel a session, you will be notified as
@@ -124,7 +132,7 @@ export default function Terms() {
             <h2 id="terms-contact">Contact</h2>
             <p>
               If you have any questions about these terms, please contact us at{' '}
-              <a href="mailto:info@integratetherapy.co.uk">info@integratetherapy.co.uk</a>.
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </section>
         </div>
