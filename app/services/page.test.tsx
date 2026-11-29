@@ -15,6 +15,14 @@ describe('Services page', () => {
     expect(items.map((item) => item.textContent)).toEqual(services)
   })
 
+  test('gives each item its index for the staggered tick animation', () => {
+    render(<Services />)
+    const items = within(screen.getByTestId('services-list')).getAllByRole('listitem')
+    items.forEach((item, index) => {
+      expect(item.style.getPropertyValue('--i')).toBe(String(index))
+    })
+  })
+
   test('renders FAQ and Contact buttons', () => {
     render(<Services />)
     expect(screen.getByTestId('faq-button')).toBeInTheDocument()

@@ -53,7 +53,6 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               key={index}
               className={`testimonial__text ${index === currentIndex ? 'active' : ''}`}
               data-testid={`testimonial-${index + 1}`}
-              data-testimonial={index + 1}
             >
               {testimonial}
             </p>

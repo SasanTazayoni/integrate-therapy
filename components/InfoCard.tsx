@@ -23,7 +23,7 @@ export default function InfoCard({
   return (
     <section className="block block--grey" aria-labelledby={headingId}>
       <div className="container">
-        <div className="card grid grid--1x2 overflow-hidden">
+        <div className="card grid grid--1x2">
           <div className="block__text card__text">
             <header className="block__header">
               <h2 id={headingId}>{title}</h2>
