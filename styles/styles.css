@@ -336,7 +336,7 @@ a.button:hover {
   outline-offset: 2px;
 }
 
-.button > span {
+.button__ripple {
   position: absolute;
   background: rgba(0, 0, 0, 0.75);
   width: 300px;
@@ -348,7 +348,7 @@ a.button:hover {
 
 /* Without the animation the ripple stays at scale(0), i.e. invisible. */
 @media (prefers-reduced-motion: no-preference) {
-  .button > span {
+  .button__ripple {
     animation: ripple 0.6s linear forwards;
   }
 }

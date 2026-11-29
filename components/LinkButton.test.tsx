@@ -1,47 +1,41 @@
-import { describe, test, expect, vi, afterEach } from 'vitest'
+import { describe, test, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import LinkButton from './LinkButton'
+import { RIPPLE_CLASS } from '@/hooks/useRipple'
 
+// The ripple itself is tested in hooks/useRipple.test.tsx; these tests cover what LinkButton adds.
 describe('LinkButton component', () => {
-  test('renders a link with the button class and correct href', () => {
+  test('renders a link with the button class and its href', () => {
     render(<LinkButton href="/contact">Contact</LinkButton>)
-
-    const link = screen.getByRole('link', { name: /contact/i })
-    expect(link).toBeInTheDocument()
+    const link = screen.getByRole('link', { name: 'Contact' })
     expect(link).toHaveClass('button')
     expect(link).toHaveAttribute('href', '/contact')
   })
 
-  test('renders children correctly', () => {
-    render(<LinkButton href="/faq">FAQ</LinkButton>)
-
-    expect(screen.getByText('FAQ')).toBeInTheDocument()
+  test('adds a passed className alongside the base button class', () => {
+    render(
+      <LinkButton href="/faq" className="extra">
+        FAQ
+      </LinkButton>,
+    )
+    expect(screen.getByRole('link', { name: 'FAQ' })).toHaveClass('button', 'extra')
   })
 
-  test('appends a ripple span on mouseenter', () => {
-    render(<LinkButton href="/contact">Contact</LinkButton>)
-    const link = screen.getByRole('link', { name: /contact/i })
-
-    fireEvent.mouseEnter(link, { clientX: 10, clientY: 20 })
-
-    const ripple = link.querySelector('span')
-    expect(ripple).toBeInTheDocument()
-    expect(ripple).toHaveStyle({ left: '10px', top: '20px' })
+  test('forwards normal anchor attributes', () => {
+    render(
+      <LinkButton href="/faq" title="Frequently asked questions" data-testid="faq-button">
+        FAQ
+      </LinkButton>,
+    )
+    const link = screen.getByTestId('faq-button')
+    expect(link).toHaveAttribute('title', 'Frequently asked questions')
+    expect(link).toHaveAccessibleName('FAQ')
   })
 
-  test('removes the ripple span after 600ms', () => {
-    vi.useFakeTimers()
+  test('has the hover ripple', () => {
     render(<LinkButton href="/contact">Contact</LinkButton>)
-    const link = screen.getByRole('link', { name: /contact/i })
-
+    const link = screen.getByRole('link', { name: 'Contact' })
     fireEvent.mouseEnter(link)
-    expect(link.querySelector('span')).toBeInTheDocument()
-
-    vi.advanceTimersByTime(600)
-    expect(link.querySelector('span')).not.toBeInTheDocument()
-  })
-
-  afterEach(() => {
-    vi.useRealTimers()
+    expect(link.getElementsByClassName(RIPPLE_CLASS)).toHaveLength(1)
   })
 })
