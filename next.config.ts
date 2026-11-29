@@ -34,8 +34,6 @@ export const SECURITY_HEADERS = [
     key: CSP_REPORT_ONLY ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
     value: CONTENT_SECURITY_POLICY,
   },
-  // Enforced even while the CSP is report-only (browsers ignore frame-ancestors in
-  // report-only mode): stops other sites from framing these pages, e.g. for clickjacking.
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
