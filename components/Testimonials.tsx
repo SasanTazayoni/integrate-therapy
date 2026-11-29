@@ -11,12 +11,9 @@ type TestimonialsProps = {
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const count = testimonials.length
   const [currentIndex, setCurrentIndex] = useState(0)
-  // Bumped on every manual navigation so the timer restarts even when the
-  // selected testimonial is already the current one (e.g. clicking its own bullet).
+  // Bumped on each click so the timer restarts even when the current testimonial is reselected.
   const [manualNavigations, setManualNavigations] = useState(0)
 
-  // A fresh timeout after every change (automatic or manual) gives each testimonial
-  // the full interval, so a manual pick isn't skipped moments later.
   useEffect(() => {
     if (count < 2) return
     const timeout = setTimeout(() => {

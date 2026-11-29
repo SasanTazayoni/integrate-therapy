@@ -13,7 +13,6 @@ export default function Navbar() {
 
   const closeMenu = () => setNavExpanded(false)
 
-  // Escape closes the open mobile menu and returns focus to the menu button.
   useEffect(() => {
     if (!navExpanded) return
     function handleKeyDown(event: KeyboardEvent) {
@@ -33,7 +32,6 @@ export default function Navbar() {
       data-testid="navbar"
     >
       <div className="nav__brand__group">
-        {/* The site name is branding, not a heading: each page's own <h1> comes first. */}
         <Link href="/" className="nav__brand" onClick={closeMenu}>
           <Image className="nav__logo" src="/images/logo.png" alt="" width={103} height={103} />
           <span className="nav__logo__title">Integrate Therapy</span>

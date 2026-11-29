@@ -1,10 +1,7 @@
 import React from 'react'
 import type { ImageProps } from 'next/image'
 
-// Test stand-in for next/image. It takes the real ImageProps and renders the
-// same loading attributes Next does, so tests can check them:
-// fetchpriority="high" + loading="eager" for preload/priority images and
-// loading="lazy" for everything else.
+// Test stand-in for next/image that renders the same loading attributes Next does.
 export default function MockImage({
   src,
   alt,

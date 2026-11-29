@@ -20,7 +20,6 @@ export default tseslint.config([
       globals: { ...globals.browser, ...globals.node },
     },
     rules: {
-      // Allow `const { omitted, ...rest } = props` to strip props before spreading.
       '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
     },
   },

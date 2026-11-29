@@ -13,7 +13,6 @@ const activeNumber = () =>
     screen.getByTestId(`testimonial-${i + 1}`).classList.contains('active'),
   ) + 1
 
-// The screen-reader announcement area: the element in the testimonials region marked aria-live.
 function liveRegion() {
   const region = screen.getByRole('region', { name: 'Client testimonials' })
   const live = region.querySelector('[aria-live="polite"]')
@@ -27,7 +26,6 @@ const advance = (ms: number) =>
   })
 
 describe('Testimonials Component', () => {
-  // Restore timers/spies even when an assertion fails, so they can't leak into later tests.
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
@@ -153,7 +151,6 @@ describe('Testimonials Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
     expect(activeNumber()).toBe(2)
 
-    // The old timer would have fired 1s after the click; the new one waits a full interval.
     advance(ROTATION_INTERVAL_MS - 1)
     expect(activeNumber()).toBe(2)
     advance(1)
@@ -188,7 +185,6 @@ describe('Testimonials Component', () => {
     expect(screen.getByRole('heading', { name: /testimonials/i })).toBeInTheDocument()
     expect(screen.queryByTestId('testimonial-1')).not.toBeInTheDocument()
 
-    // Previously the index became NaN here; now there is no timer and navigation is a no-op.
     expect(vi.getTimerCount()).toBe(0)
     fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
     fireEvent.click(screen.getByRole('button', { name: /show previous testimonial/i }))

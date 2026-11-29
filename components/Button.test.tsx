@@ -3,7 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import Button from './Button'
 import { RIPPLE_CLASS } from '@/hooks/useRipple'
 
-// The ripple itself is tested in hooks/useRipple.test.tsx; these tests cover what Button adds.
 describe('Button component', () => {
   test('renders a button with its children and the base class', () => {
     render(<Button>Click Me</Button>)

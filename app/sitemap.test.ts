@@ -4,7 +4,6 @@ import path from 'node:path'
 import sitemap from './sitemap'
 import { SITE_URL } from '@/lib/siteConfig'
 
-// Every route that has an app/**/page.tsx, e.g. '/', '/about', '/privacy-policy'.
 function pageRoutes(dir: string, base = ''): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isDirectory()) return pageRoutes(path.join(dir, entry.name), `${base}/${entry.name}`)

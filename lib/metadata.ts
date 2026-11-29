@@ -6,7 +6,6 @@ export const DEFAULT_TITLE = `${SITE_NAME} | Integrative Psychotherapy in Hammer
 export const DEFAULT_DESCRIPTION =
   'Integrative psychotherapy for adults in Hammersmith, West London and online. Sessions tailored to your needs, pace and goals with Simon Burgess (MBACP).'
 
-// 1200x630 is the size social platforms expect for link previews.
 export const OG_IMAGE = {
   url: '/images/og-image.jpg',
   width: 1200,
@@ -15,21 +14,13 @@ export const OG_IMAGE = {
 }
 
 type PageMetadataOptions = {
-  /** Page title. " | Integrate Therapy" is appended unless `absoluteTitle` is set. */
   title: string
   description: string
-  /** Route path, e.g. '/about'. Resolved against metadataBase in the root layout. */
   path: string
-  /** Use `title` exactly as given (the home page already includes the site name). */
   absoluteTitle?: boolean
 }
 
-/**
- * Builds a page's complete metadata.
- *
- * Next.js replaces (does not merge) the layout's `openGraph` object when a page sets its own,
- * so every page needs the full set of Open Graph fields, not just the ones that differ.
- */
+// Next replaces (not merges) the layout's openGraph when a page sets one, so pages need the full set.
 export function buildMetadata({
   title,
   description,

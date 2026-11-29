@@ -3,7 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import LinkButton from './LinkButton'
 import { RIPPLE_CLASS } from '@/hooks/useRipple'
 
-// The ripple itself is tested in hooks/useRipple.test.tsx; these tests cover what LinkButton adds.
 describe('LinkButton component', () => {
   test('renders a link with the button class and its href', () => {
     render(<LinkButton href="/contact">Contact</LinkButton>)

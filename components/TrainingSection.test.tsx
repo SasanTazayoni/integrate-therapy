@@ -19,7 +19,6 @@ describe('TrainingSection component', () => {
     expect(paragraphs.length).toBe(3)
   })
 
-  // Accessible names match the visible text, so voice-control users can say "click Services".
   test('renders a Services button linking to the services page', () => {
     expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services')
   })

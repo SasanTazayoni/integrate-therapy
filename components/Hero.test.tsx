@@ -9,7 +9,6 @@ describe('Hero Component', () => {
     expect(screen.getByText(/Simon Burgess \(MBACP\)/i)).toBeInTheDocument()
   })
 
-  // Accessible names match the visible text, so voice-control users can say "click About".
   test('renders About and Contact buttons named by their visible text', () => {
     render(<Hero />)
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')

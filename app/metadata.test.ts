@@ -44,8 +44,6 @@ describe.each(Object.entries(pages))('metadata for %s', (path, metadata) => {
     expect(metadata.alternates?.canonical).toBe(path)
   })
 
-  // Next.js replaces the layout's openGraph when a page sets one, so each page must
-  // carry the full set itself (this is how the home page lost its og:image before).
   test('has complete Open Graph tags, including the image', () => {
     expect(metadata.openGraph).toMatchObject({
       title: titleOf(metadata),

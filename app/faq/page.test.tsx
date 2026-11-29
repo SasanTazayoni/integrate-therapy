@@ -20,7 +20,6 @@ describe('FAQ page', () => {
     expect(answers).toEqual(faqData.map(({ answer }) => `A: ${answer}`))
   })
 
-  // One list, so screen readers announce "list, 12 items" rather than 12 one-item lists.
   test('presents all questions as a single description list', () => {
     const { container } = render(<FAQ />)
     const lists = container.querySelectorAll('dl')

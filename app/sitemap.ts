@@ -5,8 +5,7 @@ type Route = Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'>
   path: string
 }
 
-// No lastModified: a hard-coded date goes stale, and search engines learn to ignore
-// lastmod values that don't track real content changes.
+// No lastModified: a hard-coded date goes stale and search engines ignore unreliable values.
 const ROUTES: Route[] = [
   { path: '/', changeFrequency: 'monthly', priority: 1.0 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },

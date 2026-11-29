@@ -7,9 +7,6 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME } from '@/lib/m
 import '@/styles/normalize.css'
 import '@/styles/styles.css'
 
-// Fonts are downloaded at build time and served from this site, so visitors' browsers never
-// contact Google (faster first render, and no IP addresses sent to a third party).
-// Both are variable fonts, so every weight comes from one file per style.
 const lora = Lora({
   subsets: ['latin'],
   style: ['normal', 'italic'],
@@ -23,8 +20,6 @@ const openSans = Open_Sans({
   variable: '--font-open-sans',
 })
 
-// Site-wide defaults. Pages use buildMetadata() from lib/metadata.ts, which sets their full
-// title and Open Graph tags; these values only apply to pages without their own (e.g. the 404).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: DEFAULT_TITLE,
@@ -39,8 +34,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
   },
   appleWebApp: {
-    // Must be explicitly false: Next defaults it to true when appleWebApp is set, which would
-    // make iOS open the site as a standalone app, contradicting display: 'browser' in manifest.ts.
+    // Must be explicitly false: Next defaults it to true whenever appleWebApp is set.
     capable: false,
     title: SITE_NAME,
     statusBarStyle: 'default',

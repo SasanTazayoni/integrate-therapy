@@ -2,19 +2,10 @@ import type { NextConfig } from 'next'
 
 const isDev = process.env.NODE_ENV !== 'production'
 
-/**
- * While true, the CSP is sent as Content-Security-Policy-Report-Only: browsers log what it
- * would block in the console but block nothing. Once every page shows no CSP warnings in the
- * browser console, set this to false to enforce it.
- */
+// While true the CSP is report-only: browsers log violations but block nothing.
 export const CSP_REPORT_ONLY = true
 
-// Allowlist based on what the built pages actually load:
-// - scripts, styles, images and fonts are all served from this site (fonts via next/font);
-//   Next.js inlines its page data in <script> tags and React sets inline style attributes,
-//   hence 'unsafe-inline' for scripts and styles
-// - the only embedded frame is Google Maps on the Contact page
-// - the only form target is Formspree (the contact form)
+// 'unsafe-inline': Next inlines page data in <script> tags and React sets style attributes.
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,

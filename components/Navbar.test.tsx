@@ -16,7 +16,6 @@ beforeEach(() => {
 
 const nav = () => screen.getByRole('navigation', { name: 'Main' })
 const toggle = () => screen.getByRole('button', { name: /menu/i })
-// The mobile menu is the list the menu button controls; the desktop menu is the nav's other list.
 function mobileList(): HTMLElement {
   const list = document.getElementById(toggle().getAttribute('aria-controls') ?? '')
   if (!list) throw new Error('mobile menu not found')
@@ -106,7 +105,7 @@ describe('Navbar Component', () => {
     render(<Navbar />)
 
     await user.click(toggle())
-    await user.tab() // move focus into the page so we can check it comes back
+    await user.tab()
     await user.keyboard('{Escape}')
 
     expect(nav().className).not.toContain('collapsible--expanded')

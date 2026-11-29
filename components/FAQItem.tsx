@@ -4,7 +4,6 @@ type FAQItemProps = {
   answer: string
 }
 
-/** One question-and-answer group. Render inside the FAQ page's single <dl>. */
 export default function FAQItem({ question, answer }: FAQItemProps) {
   return (
     <div className="faq__item">

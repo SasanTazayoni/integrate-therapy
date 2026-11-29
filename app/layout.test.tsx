@@ -6,9 +6,8 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/',
 }))
 
-// RootLayout renders <html>, which can't be mounted inside a test container, so render it to
-// markup and inspect the parsed document. (jest-dom matchers like toHaveAttribute only accept
-// elements from the test's own document, hence plain assertions on attributes and text here.)
+// <html> can't mount in a test container, so the layout is rendered to markup and parsed.
+// jest-dom matchers reject elements from another document, hence plain assertions.
 function renderLayout() {
   const markup = renderToStaticMarkup(
     <RootLayout>

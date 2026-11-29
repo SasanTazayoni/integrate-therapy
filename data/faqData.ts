@@ -7,7 +7,6 @@ import {
 
 export type FaqEntry = {
   question: string
-  /** Plain text: answers are also published as structured data for search engines. */
   answer: string
 }
 

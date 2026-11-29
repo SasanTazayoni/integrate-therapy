@@ -18,8 +18,6 @@ describe('404 page', () => {
     expect(screen.getByRole('link', { name: /go home/i })).toHaveAttribute('href', '/')
   })
 
-  // Guards against the old bug where the page used a class the stylesheet never defined,
-  // so the background design silently disappeared.
   test('uses page and card classes that the stylesheet actually styles', () => {
     const { container } = render(<NotFound />)
     expect(screen.getByRole('main')).toHaveClass('notfound-page')

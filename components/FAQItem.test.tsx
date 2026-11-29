@@ -5,7 +5,6 @@ import FAQItem from './FAQItem'
 const question = 'How long is a session?'
 const answer = 'Each session lasts 50 minutes.'
 
-// FAQItem is a group within the FAQ page's <dl>, so render it inside one here too.
 function renderItem() {
   return render(
     <dl>

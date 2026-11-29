@@ -26,8 +26,6 @@ describe('Cookie Policy page', () => {
     expect(container).toHaveTextContent('This website does not set any cookies.')
   })
 
-  // Matches how the Contact page actually behaves: the map loads on its own as it scrolls
-  // into view, without any click, so the policy must not say "when you interact with it".
   test('explains that the Google Map loads automatically and connects to Google', () => {
     const { container } = render(<CookiePolicy />)
     expect(container).toHaveTextContent(/map loads automatically/i)

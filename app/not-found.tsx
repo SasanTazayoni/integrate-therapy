@@ -1,7 +1,5 @@
 import Link from 'next/link'
 
-// Restores the original design: a centred card over the misty-tree background
-// (.notfound-page in styles.css).
 export default function NotFound() {
   return (
     <main className="notfound-page">

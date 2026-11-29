@@ -4,12 +4,6 @@ import { useEffect, useRef, type RefObject } from 'react'
 export const RIPPLE_DURATION_MS = 600
 export const RIPPLE_CLASS = 'button__ripple'
 
-/**
- * Adds the hover ripple used by Button and LinkButton: on mouseenter, a circle grows out
- * from the pointer position and fades (styled by .button__ripple in styles.css).
- *
- * Attach the returned ref to the element that should ripple.
- */
 export function useRipple<T extends HTMLElement>(): RefObject<T | null> {
   const ref = useRef<T>(null)
 
@@ -17,7 +11,6 @@ export function useRipple<T extends HTMLElement>(): RefObject<T | null> {
     const element = ref.current
     if (!element) return
 
-    // Every pending removal is tracked so unmounting clears all of them, not just the latest.
     const timeouts = new Set<ReturnType<typeof setTimeout>>()
 
     function createRipple(event: MouseEvent) {

@@ -16,7 +16,6 @@ const ripples = (element: HTMLElement) => element.getElementsByClassName(RIPPLE_
 function renderTarget() {
   const utils = render(<RippleTarget />)
   const target = screen.getByTestId('target')
-  // Place the element at (100, 50) so ripple coordinates are relative to it.
   vi.spyOn(target, 'getBoundingClientRect').mockReturnValue(
     DOMRect.fromRect({ x: 100, y: 50, width: 120, height: 50 }),
   )
