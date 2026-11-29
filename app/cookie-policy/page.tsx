@@ -1,21 +1,11 @@
-import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/siteConfig'
+import { buildMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Cookie Policy',
+export const metadata = buildMetadata({
+  title: 'Cookie Policy and Third-Party Cookies',
   description:
-    'Integrate Therapy cookie policy — this website does not use cookies or tracking technologies of any kind.',
-  alternates: {
-    canonical: `${SITE_URL}/cookie-policy`,
-  },
-  openGraph: {
-    title: 'Cookie Policy | Integrate Therapy',
-    description:
-      'Integrate Therapy cookie policy — this website does not use cookies or tracking technologies of any kind.',
-    url: `${SITE_URL}/cookie-policy`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+    'This website does not set any cookies or use analytics or tracking. Read about the third-party cookies Google Maps may set on the contact page.',
+  path: '/cookie-policy',
+})
 
 export default function CookiePolicy() {
   return (

@@ -1,21 +1,12 @@
-import type { Metadata } from 'next'
-import { SITE_URL, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '@/lib/siteConfig'
+import { buildMetadata } from '@/lib/metadata'
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '@/lib/siteConfig'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
+export const metadata = buildMetadata({
+  title: 'Privacy Policy and Your Data Rights',
   description:
-    'Integrate Therapy privacy policy — how we collect, use and protect your personal data in line with UK GDPR requirements.',
-  alternates: {
-    canonical: `${SITE_URL}/privacy-policy`,
-  },
-  openGraph: {
-    title: 'Privacy Policy | Integrate Therapy',
-    description:
-      'Integrate Therapy privacy policy — how we collect, use and protect your personal data in line with UK GDPR requirements.',
-    url: `${SITE_URL}/privacy-policy`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+    'How Integrate Therapy collects, uses and protects your personal data in line with UK GDPR, and how to exercise your data protection rights.',
+  path: '/privacy-policy',
+})
 
 export default function PrivacyPolicy() {
   return (

@@ -1,24 +1,14 @@
-import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/siteConfig'
+import { buildMetadata } from '@/lib/metadata'
 import LinkButton from '@/components/LinkButton'
 import FAQItem from '@/components/FAQItem'
 import { faqData } from '@/data/faqData'
 
-export const metadata: Metadata = {
-  title: 'Frequently Asked Questions',
+export const metadata = buildMetadata({
+  title: 'Therapy FAQs: Fees, Sessions and Booking',
   description:
     'Answers to common questions about integrative psychotherapy sessions with Simon Burgess, including fees, session formats and what to expect.',
-  alternates: {
-    canonical: `${SITE_URL}/faq`,
-  },
-  openGraph: {
-    title: 'Frequently Asked Questions | Integrate Therapy',
-    description:
-      'Answers to common questions about integrative psychotherapy sessions with Simon Burgess, including fees, session formats and what to expect.',
-    url: `${SITE_URL}/faq`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+  path: '/faq',
+})
 
 const faqSchema = {
   '@context': 'https://schema.org',

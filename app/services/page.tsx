@@ -1,24 +1,14 @@
-import type { Metadata } from 'next'
+import { buildMetadata } from '@/lib/metadata'
 import Image from 'next/image'
-import { SITE_URL } from '@/lib/siteConfig'
 import LinkButton from '@/components/LinkButton'
 import { services } from '@/data/services'
 
-export const metadata: Metadata = {
-  title: 'How I Can Help',
+export const metadata = buildMetadata({
+  title: 'Therapy for Anxiety, Depression and More',
   description:
     'Explore the range of issues Simon Burgess can help with, including anxiety, depression, trauma, relationship difficulties, stress, grief and more.',
-  alternates: {
-    canonical: `${SITE_URL}/services`,
-  },
-  openGraph: {
-    title: 'How I Can Help | Integrate Therapy',
-    description:
-      'Explore the range of issues Simon Burgess can help with, including anxiety, depression, trauma, relationship difficulties, stress, grief and more.',
-    url: `${SITE_URL}/services`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+  path: '/services',
+})
 
 export default function Services() {
   return (

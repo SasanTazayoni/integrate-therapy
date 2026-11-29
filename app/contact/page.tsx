@@ -1,23 +1,14 @@
-import type { Metadata } from 'next'
+import { buildMetadata } from '@/lib/metadata'
 import { SITE_URL, CONTACT_EMAIL, CONTACT_PHONE } from '@/lib/siteConfig'
 import ContactCard from '@/components/ContactCard'
 import ContactForm from '@/components/ContactForm'
 
-export const metadata: Metadata = {
-  title: 'Contact',
+export const metadata = buildMetadata({
+  title: 'Contact & Book a Session in Hammersmith',
   description:
     'Get in touch with Integrate Therapy. Book a session with Simon Burgess at 77 Fulham Palace Road, London or online. Individual sessions: £85 (50 minutes).',
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-  },
-  openGraph: {
-    title: 'Contact | Integrate Therapy',
-    description:
-      'Get in touch with Integrate Therapy. Book a session with Simon Burgess at 77 Fulham Palace Road, London or online. Individual sessions: £85 (50 minutes).',
-    url: `${SITE_URL}/contact`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+  path: '/contact',
+})
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',

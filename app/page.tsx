@@ -1,25 +1,16 @@
-import type { Metadata } from 'next'
+import { buildMetadata, DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/lib/metadata'
 import Image from 'next/image'
-import { SITE_URL } from '@/lib/siteConfig'
 import Hero from '@/components/Hero'
 import InfoCard from '@/components/InfoCard'
 import Testimonials from '@/components/Testimonials'
 import { testimonialsData } from '@/data/testimonials'
 
-export const metadata: Metadata = {
-  title: 'Integrate Therapy | Psychotherapy in Hammersmith',
-  description:
-    'Integrative psychotherapy for adults in Hammersmith, West London and online. Tailored sessions combining multiple therapy models to support your personal growth and mental wellbeing.',
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
-  openGraph: {
-    title: 'Integrate Therapy | Psychotherapy in Hammersmith',
-    description:
-      'Integrative psychotherapy for adults in Hammersmith, West London and online. Tailored sessions combining multiple therapy models to support your personal growth and mental wellbeing.',
-    url: `${SITE_URL}/`,
-  },
-}
+export const metadata = buildMetadata({
+  title: DEFAULT_TITLE,
+  absoluteTitle: true,
+  description: DEFAULT_DESCRIPTION,
+  path: '/',
+})
 
 export default function Home() {
   return (

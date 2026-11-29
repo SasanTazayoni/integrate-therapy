@@ -1,21 +1,11 @@
-import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/siteConfig'
+import { buildMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Terms & Conditions',
+export const metadata = buildMetadata({
+  title: 'Terms & Conditions for Therapy Sessions',
   description:
     'Terms and conditions for psychotherapy services provided by Simon Burgess trading as Integrate Therapy, including fees, cancellation policy and confidentiality.',
-  alternates: {
-    canonical: `${SITE_URL}/terms`,
-  },
-  openGraph: {
-    title: 'Terms & Conditions | Integrate Therapy',
-    description:
-      'Terms and conditions for psychotherapy services provided by Simon Burgess trading as Integrate Therapy, including fees, cancellation policy and confidentiality.',
-    url: `${SITE_URL}/terms`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+  path: '/terms',
+})
 
 export default function Terms() {
   return (

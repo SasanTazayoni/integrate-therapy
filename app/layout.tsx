@@ -2,30 +2,30 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { SITE_URL } from '@/lib/siteConfig'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME } from '@/lib/metadata'
 import '@/styles/normalize.css'
 import '@/styles/styles.css'
 
+// Site-wide defaults. Pages use buildMetadata() from lib/metadata.ts, which sets their full
+// title and Open Graph tags; these values only apply to pages without their own (e.g. the 404).
 export const metadata: Metadata = {
-  title: {
-    default: 'Integrate Therapy | Psychotherapy in Hammersmith',
-    template: '%s | Integrate Therapy',
-  },
-  description:
-    'Integrative psychotherapy for adults in Hammersmith, West London and online. Tailored sessions combining multiple therapy models to support your personal growth and mental wellbeing.',
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   openGraph: {
-    siteName: 'Integrate Therapy',
+    siteName: SITE_NAME,
     type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/images/hero.jpg`,
-        width: 3505,
-        height: 2337,
-      },
-    ],
+    locale: 'en_GB',
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
   },
   appleWebApp: {
-    capable: true,
-    title: 'Integrate Therapy',
+    // Must be explicitly false: Next defaults it to true when appleWebApp is set, which would
+    // make iOS open the site as a standalone app, contradicting display: 'browser' in manifest.ts.
+    capable: false,
+    title: SITE_NAME,
     statusBarStyle: 'default',
   },
 }

@@ -1,25 +1,15 @@
-import type { Metadata } from 'next'
+import { buildMetadata } from '@/lib/metadata'
 import Image from 'next/image'
-import { SITE_URL } from '@/lib/siteConfig'
 import AboutIntro from '@/components/AboutIntro'
 import TrainingSection from '@/components/TrainingSection'
 import MoreAboutMe from '@/components/MoreAboutMe'
 
-export const metadata: Metadata = {
-  title: 'About Simon Burgess',
+export const metadata = buildMetadata({
+  title: 'About Simon Burgess, Psychotherapist',
   description:
     'Meet Simon Burgess, an integrative psychotherapist with over ten years of experience helping adults in Hammersmith, West London and online.',
-  alternates: {
-    canonical: `${SITE_URL}/about`,
-  },
-  openGraph: {
-    title: 'About Simon Burgess | Integrate Therapy',
-    description:
-      'Meet Simon Burgess, an integrative psychotherapist with over ten years of experience helping adults in Hammersmith, West London and online.',
-    url: `${SITE_URL}/about`,
-    images: [{ url: `${SITE_URL}/images/hero.jpg` }],
-  },
-}
+  path: '/about',
+})
 
 export default function About() {
   return (
