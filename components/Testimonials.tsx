@@ -2,26 +2,37 @@
 
 import { useState, useEffect } from 'react'
 
+export const ROTATION_INTERVAL_MS = 15000
+
 type TestimonialsProps = {
-  testimonials: string[]
+  testimonials: readonly string[]
 }
 
 export default function Testimonials({ testimonials }: TestimonialsProps) {
+  const count = testimonials.length
   const [currentIndex, setCurrentIndex] = useState(0)
+  // Bumped on every manual navigation so the timer restarts even when the
+  // selected testimonial is already the current one (e.g. clicking its own bullet).
+  const [manualNavigations, setManualNavigations] = useState(0)
 
+  // A fresh timeout after every change (automatic or manual) gives each testimonial
+  // the full interval, so a manual pick isn't skipped moments later.
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
-    }, 15000)
+    if (count < 2) return
+    const timeout = setTimeout(() => {
+      setCurrentIndex((index) => (index + 1) % count)
+    }, ROTATION_INTERVAL_MS)
+    return () => clearTimeout(timeout)
+  }, [currentIndex, manualNavigations, count])
 
-    return () => clearInterval(interval)
-  }, [testimonials.length])
+  function goTo(index: number) {
+    if (count === 0) return
+    setCurrentIndex(((index % count) + count) % count)
+    setManualNavigations((n) => n + 1)
+  }
 
-  const showNextTestimonial = () =>
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
-
-  const showPreviousTestimonial = () =>
-    setCurrentIndex((prevIndex) => (prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1))
+  const showNextTestimonial = () => goTo(currentIndex + 1)
+  const showPreviousTestimonial = () => goTo(currentIndex - 1)
 
   return (
     <section className="block block--grey" aria-label="Client testimonials">
@@ -69,7 +80,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               <button
                 key={index}
                 className={`testimonial-bullet ${index === currentIndex ? 'active' : ''}`}
-                onClick={() => setCurrentIndex(index)}
+                onClick={() => goTo(index)}
                 aria-label={`Go to testimonial ${index + 1}`}
                 aria-current={index === currentIndex ? 'true' : undefined}
               />

@@ -1,12 +1,22 @@
 import { describe, test, expect, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
-import Testimonials from './Testimonials'
+import Testimonials, { ROTATION_INTERVAL_MS } from './Testimonials'
 
 const sampleTestimonials = [
   'I would highly recommend Simon!',
   'A very professional and supportive therapist.',
   'The sessions have really helped me grow.',
-]
+] as const
+
+const activeNumber = () =>
+  sampleTestimonials.findIndex((_, i) =>
+    screen.getByTestId(`testimonial-${i + 1}`).classList.contains('active'),
+  ) + 1
+
+const advance = (ms: number) =>
+  act(() => {
+    vi.advanceTimersByTime(ms)
+  })
 
 describe('Testimonials Component', () => {
   // Restore timers/spies even when an assertion fails, so they can't leak into later tests.
@@ -58,9 +68,7 @@ describe('Testimonials Component', () => {
     expect(firstTestimonial).toHaveClass('active')
     expect(secondTestimonial).not.toHaveClass('active')
 
-    act(() => {
-      vi.advanceTimersByTime(15000)
-    })
+    advance(ROTATION_INTERVAL_MS)
 
     expect(firstTestimonial).not.toHaveClass('active')
     expect(secondTestimonial).toHaveClass('active')
@@ -117,18 +125,75 @@ describe('Testimonials Component', () => {
     expect(screen.getByTestId('testimonial-2')).toHaveClass('active')
   })
 
-  test('renders without crashing with empty testimonials array', () => {
+  test('keeps rotating and wraps from the last testimonial back to the first', () => {
+    vi.useFakeTimers()
+    render(<Testimonials testimonials={sampleTestimonials} />)
+
+    advance(ROTATION_INTERVAL_MS)
+    expect(activeNumber()).toBe(2)
+    advance(ROTATION_INTERVAL_MS)
+    expect(activeNumber()).toBe(3)
+    advance(ROTATION_INTERVAL_MS)
+    expect(activeNumber()).toBe(1)
+  })
+
+  test('manual navigation gives the chosen testimonial the full interval', () => {
+    vi.useFakeTimers()
+    render(<Testimonials testimonials={sampleTestimonials} />)
+
+    advance(ROTATION_INTERVAL_MS - 1000)
+    fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
+    expect(activeNumber()).toBe(2)
+
+    // The old timer would have fired 1s after the click; the new one waits a full interval.
+    advance(ROTATION_INTERVAL_MS - 1)
+    expect(activeNumber()).toBe(2)
+    advance(1)
+    expect(activeNumber()).toBe(3)
+  })
+
+  test("clicking the current testimonial's bullet also restarts the timer", () => {
+    vi.useFakeTimers()
+    render(<Testimonials testimonials={sampleTestimonials} />)
+
+    advance(ROTATION_INTERVAL_MS - 1000)
+    fireEvent.click(screen.getByLabelText('Go to testimonial 1'))
+
+    advance(ROTATION_INTERVAL_MS - 1)
+    expect(activeNumber()).toBe(1)
+    advance(1)
+    expect(activeNumber()).toBe(2)
+  })
+
+  test('does not rotate a single testimonial', () => {
+    vi.useFakeTimers()
+    render(<Testimonials testimonials={['Only one']} />)
+
+    advance(ROTATION_INTERVAL_MS * 3)
+    fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
+    expect(screen.getByTestId('testimonial-1')).toHaveClass('active')
+  })
+
+  test('handles an empty testimonials array without errors', () => {
+    vi.useFakeTimers()
     render(<Testimonials testimonials={[]} />)
     expect(screen.getByRole('heading', { name: /testimonials/i })).toBeInTheDocument()
     expect(screen.queryByTestId('testimonial-1')).not.toBeInTheDocument()
+
+    // Previously the index became NaN here; now there is no timer and navigation is a no-op.
+    expect(vi.getTimerCount()).toBe(0)
+    fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
+    fireEvent.click(screen.getByRole('button', { name: /show previous testimonial/i }))
+    advance(ROTATION_INTERVAL_MS)
+    expect(document.querySelector("[aria-live='polite']")).toBeEmptyDOMElement()
   })
 
-  test('clears interval on unmount', () => {
+  test('clears its timer on unmount', () => {
     vi.useFakeTimers()
-    const clearIntervalSpy = vi.spyOn(globalThis, 'clearInterval')
     const { unmount } = render(<Testimonials testimonials={sampleTestimonials} />)
+    expect(vi.getTimerCount()).toBe(1)
     unmount()
-    expect(clearIntervalSpy).toHaveBeenCalled()
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   test('aria-live region contains current testimonial text', () => {
