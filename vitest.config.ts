@@ -19,7 +19,6 @@ export default defineConfig({
     coverage: {
       exclude: [
         ...coverageConfigDefaults.exclude,
-        'app/layout.tsx',
         'data/faqData.ts',
         'data/services.ts',
         'data/testimonials.ts',

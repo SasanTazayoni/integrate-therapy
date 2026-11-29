@@ -3,9 +3,10 @@
 type FontOptions = { variable?: string }
 
 function mockFont(family: string) {
+  const slug = family.replace(/\s+/g, '-') // class names can't contain spaces
   return (options: FontOptions = {}) => ({
-    className: `font-${family}`,
-    variable: options.variable ? `font-variable-${family}` : '',
+    className: `font-${slug}`,
+    variable: options.variable ? `font-variable-${slug}` : '',
     style: { fontFamily: family },
   })
 }
