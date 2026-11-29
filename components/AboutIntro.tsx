@@ -38,7 +38,7 @@ export default function AboutIntro() {
               alt="Simon Burgess, psychotherapist at Integrate Therapy"
               width={427}
               height={529}
-              priority
+              preload
             />
           </div>
         </div>

@@ -40,12 +40,8 @@ export default function FAQ() {
         </div>
 
         <div className="grid grid--1x2 container__buttons">
-          <LinkButton href="/" aria-label="Go to Home page">
-            Home
-          </LinkButton>
-          <LinkButton href="/contact" aria-label="Go to Contact page">
-            Contact
-          </LinkButton>
+          <LinkButton href="/">Home</LinkButton>
+          <LinkButton href="/contact">Contact</LinkButton>
         </div>
       </section>
     </main>

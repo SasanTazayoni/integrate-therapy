@@ -1,33 +1,33 @@
 import { describe, test, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import Footer from './Footer'
+import { LEGAL_LINKS, NAV_LINKS } from '@/data/navLinks'
 
 describe('Footer Component', () => {
-  test('renders all footer links with correct destinations', () => {
+  test('renders every nav link, named by its visible text', () => {
     render(<Footer />)
+    const footerNav = screen.getByRole('navigation', { name: 'Footer' })
 
-    const links = ['Home', 'About', 'Services', 'FAQ', 'Contact']
-    links.forEach((label) => {
-      const link = screen.getByRole('link', { name: new RegExp(label, 'i') })
-      expect(link).toBeInTheDocument()
+    NAV_LINKS.forEach(({ label, href }) => {
+      expect(within(footerNav).getByRole('link', { name: label })).toHaveAttribute('href', href)
+    })
+  })
 
-      const expectedHref = label === 'Home' ? '/' : `/${label.toLowerCase()}`
-      expect(link).toHaveAttribute('href', expectedHref)
+  test('renders every legal link', () => {
+    render(<Footer />)
+    LEGAL_LINKS.forEach(({ label, href }) => {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href)
     })
   })
 
   test('renders footer logo', () => {
     render(<Footer />)
-
     const logo = screen.getByRole('img', { name: /integrate therapy logo/i })
-    expect(logo).toBeInTheDocument()
     expect(logo).toHaveClass('footer__logo')
   })
 
-  test('renders footer credits with correct text and links', () => {
+  test('renders the copyright notice', () => {
     render(<Footer />)
-
-    const creditText = screen.getByText(/Integrate Therapy 2025. All rights reserved/i)
-    expect(creditText).toBeInTheDocument()
+    expect(screen.getByText(/Integrate Therapy 2025. All rights reserved/i)).toBeInTheDocument()
   })
 })

@@ -19,25 +19,12 @@ describe('TrainingSection component', () => {
     expect(paragraphs.length).toBe(3)
   })
 
-  test('renders Services button with correct text and aria-label', () => {
-    const servicesButton = screen.getByRole('link', {
-      name: /go to services page/i,
-    })
-    expect(servicesButton).toBeInTheDocument()
-    expect(servicesButton).toHaveTextContent('Services')
+  // Accessible names match the visible text, so voice-control users can say "click Services".
+  test('renders a Services button linking to the services page', () => {
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services')
   })
 
-  test('renders Contact button with correct text and aria-label', () => {
-    const contactButton = screen.getByRole('link', {
-      name: /go to contact page/i,
-    })
-    expect(contactButton).toBeInTheDocument()
-    expect(contactButton).toHaveTextContent('Contact')
-  })
-
-  test('buttons are wrapped in correct links', () => {
-    const links = screen.getAllByRole('link')
-    expect(links[0]).toHaveAttribute('href', '/services')
-    expect(links[1]).toHaveAttribute('href', '/contact')
+  test('renders a Contact button linking to the contact page', () => {
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
   })
 })

@@ -1,64 +1,66 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { NAV_LINKS, getNavPath } from '@/data/navLinks'
+import { NAV_LINKS } from '@/data/navLinks'
 
 export default function Navbar() {
   const [navExpanded, setNavExpanded] = useState(false)
   const pathname = usePathname()
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
-  const toggleNav = useCallback(() => {
-    setNavExpanded((prev) => !prev)
-  }, [])
+  const closeMenu = () => setNavExpanded(false)
 
-  function renderNavLinks(mobile: boolean) {
-    return NAV_LINKS.map((label) => {
-      const active = pathname === getNavPath(label)
-      return (
-        <li key={label} className={mobile ? 'nav__item' : undefined}>
-          <Link
-            href={getNavPath(label)}
-            className={mobile ? (active ? 'active' : '') : `nav__link${active ? ' active' : ''}`}
-            aria-label={`Go to ${label} page`}
-            {...(mobile && {
-              'data-testid': `mobile-link-${label.toLowerCase()}`,
-              onClick: () => setNavExpanded(false),
-            })}
-          >
-            {label}
-          </Link>
-        </li>
-      )
-    })
-  }
+  // Escape closes the open mobile menu and returns focus to the menu button.
+  useEffect(() => {
+    if (!navExpanded) return
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setNavExpanded(false)
+        toggleRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [navExpanded])
 
   return (
     <nav
+      aria-label="Main"
       className={`nav collapsible ${navExpanded ? 'collapsible--expanded' : ''}`}
       data-testid="navbar"
     >
       <div className="nav__brand__group">
-        <div className="nav__brand">
-          <Image
-            className="nav__logo"
-            src="/images/logo.png"
-            alt="Integrate Therapy Logo"
-            width={103}
-            height={103}
-            priority
-          />
-          <h2 className="nav__logo__title">Integrate Therapy</h2>
-        </div>
+        {/* The site name is branding, not a heading: each page's own <h1> comes first. */}
+        <Link href="/" className="nav__brand" onClick={closeMenu}>
+          <Image className="nav__logo" src="/images/logo.png" alt="" width={103} height={103} />
+          <span className="nav__logo__title">Integrate Therapy</span>
+        </Link>
       </div>
 
-      <ul className="list nav__list-widescreen">{renderNavLinks(false)}</ul>
+      <ul className="list nav__list-widescreen">
+        {NAV_LINKS.map(({ label, href }) => {
+          const current = pathname === href
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                className={current ? 'nav__link active' : 'nav__link'}
+                aria-current={current ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
 
       <button
+        ref={toggleRef}
         className="collapsible__icon"
-        onClick={toggleNav}
+        onClick={() => setNavExpanded((expanded) => !expanded)}
         aria-expanded={navExpanded}
         aria-controls="mobile-menu"
         aria-label={navExpanded ? 'Close main menu' : 'Open main menu'}
@@ -70,7 +72,22 @@ export default function Navbar() {
       </button>
 
       <ul id="mobile-menu" className="list nav__list collapsible__content">
-        {renderNavLinks(true)}
+        {NAV_LINKS.map(({ label, href }) => {
+          const current = pathname === href
+          return (
+            <li key={href} className="nav__item">
+              <Link
+                href={href}
+                className={current ? 'active' : undefined}
+                aria-current={current ? 'page' : undefined}
+                data-testid={`mobile-link-${label.toLowerCase()}`}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

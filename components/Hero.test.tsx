@@ -5,22 +5,21 @@ import Hero from './Hero'
 describe('Hero Component', () => {
   test('renders hero headings and taglines', () => {
     render(<Hero />)
-
-    const heading = screen.getByRole('heading', { name: /Integrate Therapy/i })
-    expect(heading).toBeInTheDocument()
-
+    expect(screen.getByRole('heading', { name: /Integrate Therapy/i })).toBeInTheDocument()
     expect(screen.getByText(/Simon Burgess \(MBACP\)/i)).toBeInTheDocument()
   })
 
-  test('renders About and Contact buttons with correct links', () => {
+  // Accessible names match the visible text, so voice-control users can say "click About".
+  test('renders About and Contact buttons named by their visible text', () => {
     render(<Hero />)
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact')
+  })
 
-    const aboutLink = screen.getByRole('link', { name: /About/i })
-    expect(aboutLink).toBeInTheDocument()
-    expect(aboutLink).toHaveAttribute('href', '/about')
-
-    const contactLink = screen.getByRole('link', { name: /Contact/i })
-    expect(contactLink).toBeInTheDocument()
-    expect(contactLink).toHaveAttribute('href', '/contact')
+  test('preloads the hero background image, which is the largest image on the page', () => {
+    const { container } = render(<Hero />)
+    const image = container.querySelector('img')
+    expect(image).toHaveAttribute('fetchpriority', 'high')
+    expect(image).toHaveAttribute('loading', 'eager')
   })
 })

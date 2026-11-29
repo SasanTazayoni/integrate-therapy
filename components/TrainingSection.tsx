@@ -30,12 +30,8 @@ export default function TrainingSection() {
       </div>
 
       <div className="grid grid--1x2 container__buttons">
-        <LinkButton href="/services" aria-label="Go to Services page">
-          Services
-        </LinkButton>
-        <LinkButton href="/contact" aria-label="Go to Contact page">
-          Contact
-        </LinkButton>
+        <LinkButton href="/services">Services</LinkButton>
+        <LinkButton href="/contact">Contact</LinkButton>
       </div>
     </section>
   )

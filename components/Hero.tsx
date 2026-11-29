@@ -8,7 +8,7 @@ export default function Hero() {
         src="/images/herobglarge.webp"
         alt=""
         fill
-        priority
+        preload
         style={{ objectFit: 'cover' }}
         sizes="100vw"
       />
@@ -18,12 +18,8 @@ export default function Hero() {
           <p className="hero__tagline">Simon Burgess (MBACP)</p>
 
           <div className="grid grid--1x2 container__buttons">
-            <LinkButton href="/about" aria-label="Learn more about the therapist">
-              About
-            </LinkButton>
-            <LinkButton href="/contact" aria-label="Contact the therapist">
-              Contact
-            </LinkButton>
+            <LinkButton href="/about">About</LinkButton>
+            <LinkButton href="/contact">Contact</LinkButton>
           </div>
         </div>
       </header>
