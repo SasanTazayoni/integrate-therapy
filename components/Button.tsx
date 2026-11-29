@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>
 
-export default function Button({ children, ...props }: ButtonProps) {
+export default function Button({ children, className, ...props }: ButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Button({ children, ...props }: ButtonProps) {
   }, [])
 
   return (
-    <button ref={buttonRef} className="button" {...props}>
+    <button ref={buttonRef} className={className ? `button ${className}` : 'button'} {...props}>
       {children}
     </button>
   )

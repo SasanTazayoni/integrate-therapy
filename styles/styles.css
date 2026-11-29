@@ -1774,10 +1774,19 @@ dd {
 
 .form__hint {
   display: block;
-  font-size: 1rem;
+  font-size: 1.4rem;
   color: var(--color-text-muted, #666);
   margin-top: 0.25rem;
   margin-left: 0.25rem;
+}
+
+/* Off-screen rather than display: none, which some bots skip. */
+.form__honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact__form--textarea {

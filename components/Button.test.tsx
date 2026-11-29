@@ -26,6 +26,11 @@ describe('Button component', () => {
     expect(button).toBeDisabled()
   })
 
+  test('adds a passed className alongside the base button class', () => {
+    render(<Button className="extra">Click Me</Button>)
+    expect(screen.getByRole('button', { name: /click me/i })).toHaveClass('button', 'extra')
+  })
+
   test('appends a ripple span on mouseenter', () => {
     render(<Button>Click Me</Button>)
     const button = screen.getByRole('button', { name: /click me/i })

@@ -1,5 +1,6 @@
 import { describe, test, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import ContactForm from './ContactForm'
 
 describe('ContactForm Component', () => {
@@ -28,7 +29,7 @@ describe('ContactForm Component', () => {
     expect(submitButton).toHaveAttribute('type', 'submit')
 
     expect(clearButton).toBeInTheDocument()
-    expect(clearButton).toHaveAttribute('type', 'button')
+    expect(clearButton).toHaveAttribute('type', 'reset')
   })
 
   test('clear button resets form fields', () => {
@@ -83,14 +84,59 @@ describe('ContactForm Component', () => {
     const phone = screen.getByLabelText(/contact number/i)
     const enquiry = screen.getByLabelText(/your enquiry/i)
 
-    expect(name).toHaveAttribute('minLength', '1')
-    expect(name).toHaveAttribute('maxLength', '30')
+    expect(name).toHaveAttribute('maxLength', '100')
     expect(email).toHaveAttribute('minLength', '5')
-    expect(email).toHaveAttribute('maxLength', '30')
-    expect(phone).toHaveAttribute('minLength', '7')
+    expect(email).toHaveAttribute('maxLength', '254')
     expect(phone).toHaveAttribute('maxLength', '20')
     expect(enquiry).toHaveAttribute('minLength', '10')
     expect(enquiry).toHaveAttribute('maxLength', '300')
+  })
+
+  test('accepts long but valid names and email addresses', async () => {
+    const user = userEvent.setup()
+    render(<ContactForm />)
+    const name = screen.getByLabelText(/full name/i) as HTMLInputElement
+    const email = screen.getByLabelText(/email/i) as HTMLInputElement
+    const longName = 'Alexandra Catherine Montgomery-Fitzwilliam' // 42 characters
+    const longEmail = 'firstname.lastname@a-long-company-name.co.uk' // 44 characters
+
+    await user.type(name, longName)
+    await user.type(email, longEmail)
+
+    expect(name.value).toBe(longName)
+    expect(email.value).toBe(longEmail)
+    expect(email.checkValidity()).toBe(true)
+  })
+
+  test.each(['+44 7846 043703', '020 7946 0958', '(020) 7946-0958'])(
+    'phone accepts %s',
+    (value) => {
+      render(<ContactForm />)
+      const phone = screen.getByLabelText(/contact number/i) as HTMLInputElement
+      fireEvent.change(phone, { target: { value } })
+      expect(phone.checkValidity()).toBe(true)
+    },
+  )
+
+  test.each(['abcdefg', '12345', 'call me maybe'])('phone rejects %s', (value) => {
+    render(<ContactForm />)
+    const phone = screen.getByLabelText(/contact number/i) as HTMLInputElement
+    fireEvent.change(phone, { target: { value } })
+    expect(phone.validity.patternMismatch).toBe(true)
+  })
+
+  test('has a _gotcha honeypot hidden from users and out of the tab order', () => {
+    const { container } = render(<ContactForm />)
+    const honeypot = container.querySelector('input[name="_gotcha"]') as HTMLInputElement
+
+    expect(honeypot).toBeInTheDocument()
+    expect(honeypot).toHaveValue('')
+    expect(honeypot).toHaveAttribute('tabIndex', '-1')
+    expect(honeypot).toHaveAttribute('autoComplete', 'off')
+    // Role queries skip aria-hidden content, matching what a screen reader exposes.
+    expect(
+      screen.queryByRole('textbox', { name: /leave this field empty/i }),
+    ).not.toBeInTheDocument()
   })
 
   test('form is invalid when required fields are empty', () => {

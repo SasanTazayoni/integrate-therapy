@@ -1,21 +1,9 @@
-'use client'
-
-import { useRef } from 'react'
 import Button from './Button'
 
 export default function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null)
-
-  const clearForm = () => {
-    if (formRef.current) {
-      formRef.current.reset()
-    }
-  }
-
   return (
     <div className="container--grey contact-form__container">
       <form
-        ref={formRef}
         className="contact__form"
         action="https://formspree.io/f/xgergodj"
         method="POST"
@@ -30,12 +18,11 @@ export default function ContactForm() {
               type="text"
               name="name"
               required
-              minLength={1}
-              maxLength={30}
+              maxLength={100}
               aria-describedby="fullname-hint"
             />
             <span id="fullname-hint" className="form__hint">
-              Required. Maximum 30 characters.
+              Required. Maximum 100 characters.
             </span>
           </div>
           <div className="contact__form-group">
@@ -44,12 +31,12 @@ export default function ContactForm() {
               id="contactnumber"
               type="tel"
               name="contact"
-              minLength={7}
+              pattern="[0-9+\(\)\-\s]{7,20}"
               maxLength={20}
               aria-describedby="contactnumber-hint"
             />
             <span id="contactnumber-hint" className="form__hint">
-              Optional. 7–20 digits.
+              Optional. 7–20 characters: digits, spaces, +, - or brackets.
             </span>
           </div>
           <div className="contact__form-group">
@@ -60,7 +47,7 @@ export default function ContactForm() {
               name="email"
               required
               minLength={5}
-              maxLength={30}
+              maxLength={254}
               aria-describedby="email-hint"
             />
             <span id="email-hint" className="form__hint">
@@ -85,11 +72,17 @@ export default function ContactForm() {
             Required. Between 10 and 300 characters.
           </span>
         </div>
+
+        {/* Honeypot: hidden from people and screen readers, and out of the tab order.
+            Formspree discards any submission where a bot has filled it in. */}
+        <div className="form__honeypot" aria-hidden="true">
+          <label htmlFor="gotcha">Leave this field empty</label>
+          <input id="gotcha" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+        </div>
+
         <div className="container__buttons">
           <Button type="submit">Submit</Button>
-          <Button type="button" onClick={clearForm}>
-            Clear
-          </Button>
+          <Button type="reset">Clear</Button>
         </div>
       </form>
     </div>
