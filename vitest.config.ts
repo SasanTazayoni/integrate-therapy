@@ -19,11 +19,8 @@ export default defineConfig({
       exclude: [
         ...coverageConfigDefaults.exclude,
         'app/layout.tsx',
-        'app/manifest.ts',
-        'app/robots.ts',
-        'app/sitemap.ts',
-        'app/not-found.tsx',
         'data/faqData.ts',
+        'data/services.ts',
         'data/testimonials.ts',
         'lib/**',
         'next.config.ts',

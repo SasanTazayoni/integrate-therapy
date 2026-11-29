@@ -4,7 +4,7 @@ import { useState, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { NAV_LINKS, getNavPath } from '../data/navLinks'
+import { NAV_LINKS, getNavPath } from '@/data/navLinks'
 
 export default function Navbar() {
   const [navExpanded, setNavExpanded] = useState(false)

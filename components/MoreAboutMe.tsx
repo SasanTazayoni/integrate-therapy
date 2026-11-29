@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { hobbies } from '../data/hobbies'
+import { hobbies } from '@/data/hobbies'
 
 export default function MoreAboutMe() {
   return (

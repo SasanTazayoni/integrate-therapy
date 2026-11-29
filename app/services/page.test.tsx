@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import Services from './page'
+import { services } from '@/data/services'
 
 describe('Services page', () => {
   test('renders page heading', () => {
@@ -10,9 +11,8 @@ describe('Services page', () => {
 
   test('renders services list', () => {
     render(<Services />)
-    const list = screen.getByTestId('services-list')
-    expect(list).toBeInTheDocument()
-    expect(list.querySelectorAll('li').length).toBe(30)
+    const items = within(screen.getByTestId('services-list')).getAllByRole('listitem')
+    expect(items.map((item) => item.textContent)).toEqual(services)
   })
 
   test('renders FAQ and Contact buttons', () => {

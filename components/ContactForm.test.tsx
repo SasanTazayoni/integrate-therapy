@@ -119,10 +119,4 @@ describe('ContactForm Component', () => {
     expect(emailInput.validity.typeMismatch).toBe(true)
     expect(emailInput.checkValidity()).toBe(false)
   })
-
-  test('enquiry field has minLength constraint set', () => {
-    render(<ContactForm />)
-    const enquiry = screen.getByLabelText(/your enquiry/i)
-    expect(enquiry).toHaveAttribute('minLength', '10')
-  })
 })

@@ -2,39 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { SITE_URL } from '@/lib/siteConfig'
 import LinkButton from '@/components/LinkButton'
-
-const services = [
-  'Anxiety and Panic Disorders',
-  'Depression and Low Mood',
-  'Stress and Burnout',
-  'Grief, Loss, and Bereavement',
-  'Self-Esteem and Confidence',
-  'Relationship Challenges',
-  'Family and Parenting Support',
-  'Trauma and Post-Traumatic Stress',
-  'Life Transitions (moving, career change, retirement)',
-  'Coping with Chronic Illness or Pain',
-  'Childhood Emotional Neglect',
-  'Adjustment to University or New Environments',
-  'Emotional Regulation and Coping Skills',
-  'Identity and Self-Exploration',
-  'Attachment Difficulties',
-  'Anger Management',
-  'Body Image Concerns',
-  'Workplace Pressures and Career Stress',
-  'Sleep Difficulties and Insomnia',
-  'Phobias and Fears',
-  'Cultural Adjustment and Relocation Stress',
-  'Social Anxiety and Loneliness',
-  'Personal Growth and Self-Development',
-  'Perfectionism and Procrastination',
-  'Sexuality, Gender, and Identity Support',
-  'Family of Origin Issues',
-  'Managing Uncertainty and Change',
-  'Boundaries and Assertiveness',
-  'Mindfulness and Stress Reduction',
-  'Support for Carers and Helping Professionals',
-]
+import { services } from '@/data/services'
 
 export const metadata: Metadata = {
   title: 'How I Can Help',

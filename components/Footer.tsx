@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { NAV_LINKS, getNavPath } from '../data/navLinks'
+import { NAV_LINKS, getNavPath } from '@/data/navLinks'
 
 export default function Footer() {
   return (

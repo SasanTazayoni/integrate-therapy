@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import MoreAboutMe from './MoreAboutMe'
-import { hobbies } from '../data/hobbies'
+import { hobbies } from '@/data/hobbies'
 
 describe('MoreAboutMe component', () => {
   test('renders main heading', () => {

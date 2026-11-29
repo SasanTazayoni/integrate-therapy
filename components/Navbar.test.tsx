@@ -33,9 +33,11 @@ describe('Navbar Component', () => {
     render(<Navbar />)
 
     NAV_LINKS.forEach((label) => {
-      const link = screen.getAllByText(label)[0].closest('a')
       const expectedPath = label === 'Home' ? '/' : `/${label.toLowerCase()}`
-      expect(link).toHaveAttribute('href', expectedPath)
+      // Desktop and mobile menus both render each link; check every copy.
+      const links = screen.getAllByRole('link', { name: new RegExp(`go to ${label} page`, 'i') })
+      expect(links).toHaveLength(2)
+      links.forEach((link) => expect(link).toHaveAttribute('href', expectedPath))
     })
   })
 

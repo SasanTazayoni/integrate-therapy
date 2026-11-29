@@ -1,4 +1,4 @@
-import { describe, test, expect, vi } from 'vitest'
+import { describe, test, expect, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import Testimonials from './Testimonials'
 
@@ -9,6 +9,12 @@ const sampleTestimonials = [
 ]
 
 describe('Testimonials Component', () => {
+  // Restore timers/spies even when an assertion fails, so they can't leak into later tests.
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
   test('renders all testimonials with first one active', () => {
     render(<Testimonials testimonials={sampleTestimonials} />)
 
@@ -58,8 +64,6 @@ describe('Testimonials Component', () => {
 
     expect(firstTestimonial).not.toHaveClass('active')
     expect(secondTestimonial).toHaveClass('active')
-
-    vi.useRealTimers()
   })
 
   test('clicking previous on first testimonial wraps to last testimonial', () => {
@@ -125,8 +129,6 @@ describe('Testimonials Component', () => {
     const { unmount } = render(<Testimonials testimonials={sampleTestimonials} />)
     unmount()
     expect(clearIntervalSpy).toHaveBeenCalled()
-    clearIntervalSpy.mockRestore()
-    vi.useRealTimers()
   })
 
   test('aria-live region contains current testimonial text', () => {
