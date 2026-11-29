@@ -84,4 +84,19 @@ describe('useRipple', () => {
     fireEvent.mouseEnter(target)
     expect(ripples(target)).toHaveLength(0)
   })
+
+  test('does nothing when the ref is never attached to an element', () => {
+    vi.useFakeTimers()
+    function Unattached() {
+      useRipple<HTMLDivElement>()
+      return <div data-testid="plain">No ripple</div>
+    }
+    const { unmount } = render(<Unattached />)
+    const plain = screen.getByTestId('plain')
+
+    fireEvent.mouseEnter(plain)
+    expect(ripples(plain)).toHaveLength(0)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(() => unmount()).not.toThrow()
+  })
 })
