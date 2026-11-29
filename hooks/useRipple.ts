@@ -13,8 +13,7 @@ export function useRipple<T extends HTMLElement>(): RefObject<T | null> {
 
     const timeouts = new Set<ReturnType<typeof setTimeout>>()
 
-    function createRipple(event: MouseEvent) {
-      if (!element) return
+    const createRipple = (event: MouseEvent) => {
       const rect = element.getBoundingClientRect()
       const ripple = document.createElement('span')
       ripple.className = RIPPLE_CLASS
