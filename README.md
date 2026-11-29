@@ -328,7 +328,7 @@ I used the following tools to check my code:
 
 Lighthouse was a helpful tool for checking where the website was experiencing the most issues.
 
-> These results are from September 2025, before the move to Next.js, the self-hosted fonts, the image compression and the contrast fixes. They will be updated with a fresh run.
+> These results are from September 2025, before the move to Next.js and the later improvements (self-hosted fonts, image compression and contrast fixes).
 
 - Home page (Desktop / Mobile): <br>
 
