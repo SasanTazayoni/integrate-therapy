@@ -111,8 +111,6 @@ The wireframes do not fully correspond with the end product due to multiple chan
 
 ### Current features
 
-> The screenshots in this section were taken in September 2025, before the move to Next.js and the later accessibility updates, so some details differ from the live site — most visibly the button colour, the footer's legal links and the address on the Contact page.
-
 - The application is designed using Responsive Design and is fully responsive on all devices.
 
 - The company logo exists on the navbar of every page, and the logo and site name link back to the home page:
