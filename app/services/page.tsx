@@ -55,10 +55,7 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <main>
-      <section
-        className="block block--grey block--top"
-        aria-labelledby="services-title"
-      >
+      <section className="block block--grey block--top" aria-labelledby="services-title">
         <div className="container">
           <h1 id="services-title" className="services__title">
             How I Can Help
@@ -77,14 +74,32 @@ export default function Services() {
           </ul>
 
           <div className="grid grid--1x2 container__buttons">
-            <LinkButton href="/faq" aria-label="Go to frequently asked questions page" data-testid="faq-button">FAQ</LinkButton>
-            <LinkButton href="/contact" aria-label="Go to contact page" data-testid="contact-button">Contact</LinkButton>
+            <LinkButton
+              href="/faq"
+              aria-label="Go to frequently asked questions page"
+              data-testid="faq-button"
+            >
+              FAQ
+            </LinkButton>
+            <LinkButton
+              href="/contact"
+              aria-label="Go to contact page"
+              data-testid="contact-button"
+            >
+              Contact
+            </LinkButton>
           </div>
         </div>
       </section>
 
       <div className="services__image" aria-hidden="true">
-        <Image src="/images/servicesxlarge.jpg" alt="" fill style={{ objectFit: 'cover' }} sizes="100vw" />
+        <Image
+          src="/images/servicesxlarge.jpg"
+          alt=""
+          fill
+          style={{ objectFit: 'cover' }}
+          sizes="100vw"
+        />
       </div>
     </main>
   )

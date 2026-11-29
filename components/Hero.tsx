@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import LinkButton from "./LinkButton";
+import LinkButton from './LinkButton'
 
 export default function Hero() {
   return (
@@ -18,11 +18,15 @@ export default function Hero() {
           <p className="hero__tagline">Simon Burgess (MBACP)</p>
 
           <div className="grid grid--1x2 container__buttons">
-            <LinkButton href="/about" aria-label="Learn more about the therapist">About</LinkButton>
-            <LinkButton href="/contact" aria-label="Contact the therapist">Contact</LinkButton>
+            <LinkButton href="/about" aria-label="Learn more about the therapist">
+              About
+            </LinkButton>
+            <LinkButton href="/contact" aria-label="Contact the therapist">
+              Contact
+            </LinkButton>
           </div>
         </div>
       </header>
     </section>
-  );
+  )
 }

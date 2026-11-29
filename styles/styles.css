@@ -53,7 +53,7 @@ html {
 
 body {
   color: #000;
-  font-family: "Open Sans", Arial, Helvetica, sans-serif;
+  font-family: 'Open Sans', Arial, Helvetica, sans-serif;
   font-size: 1.8rem;
   line-height: 1.5;
 }
@@ -63,24 +63,24 @@ label {
   padding-left: 0.2rem;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="tel"],
+input[type='text'],
+input[type='email'],
+input[type='tel'],
 textarea {
   border: 2px solid var(--color-border);
   border-radius: 5px;
   padding: 0.5rem 0.7rem;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="tel"] {
+input[type='text'],
+input[type='email'],
+input[type='tel'] {
   width: 100%;
 }
 
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="tel"]:focus,
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='tel']:focus,
 textarea:focus {
   border-color: var(--color-secondary);
   outline: 2px solid var(--color-primary);
@@ -94,7 +94,7 @@ textarea {
 
 h1,
 h2 {
-  font-family: "Lora", Arial, Helvetica, sans-serif;
+  font-family: 'Lora', Arial, Helvetica, sans-serif;
   line-height: 1.1;
   color: #000;
   margin-top: 0;
@@ -285,7 +285,7 @@ a:focus-visible {
 
 .list__item::before {
   color: var(--color-primary);
-  content: "✔";
+  content: '✔';
   padding-right: 1rem;
   display: inline-block;
   opacity: 0;
@@ -1140,13 +1140,7 @@ a.button:hover {
 .testimonials__content {
   align-items: center;
   background: #fff;
-  background: linear-gradient(
-    135deg,
-    #00f7f7,
-    #fff 15%,
-    #fff 85%,
-    #00f7f7 100%
-  );
+  background: linear-gradient(135deg, #00f7f7, #fff 15%, #fff 85%, #00f7f7 100%);
   border-radius: 20px;
   box-shadow: 0 0 20px 1px #acacac;
   display: flex;
@@ -1915,11 +1909,11 @@ dd {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: url("/images/notfoundlarge.webp") center/cover no-repeat;
+  background: url('/images/notfoundlarge.webp') center/cover no-repeat;
 }
 
 .notfound-page::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: rgba(255, 255, 255, 0.5);
@@ -1932,6 +1926,6 @@ dd {
 
 @media screen and (max-width: 768px) {
   .notfound-page {
-    background: url("/images/notfoundsmall.webp") center/cover no-repeat;
+    background: url('/images/notfoundsmall.webp') center/cover no-repeat;
   }
 }

@@ -40,9 +40,7 @@ export default function Footer() {
           </Link>
         </div>
         <div className="footer__credits-block">
-          <p data-testid="footer-text">
-            &copy; Integrate Therapy 2025. All rights reserved.
-          </p>
+          <p data-testid="footer-text">&copy; Integrate Therapy 2025. All rights reserved.</p>
         </div>
       </div>
     </footer>

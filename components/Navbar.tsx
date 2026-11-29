@@ -54,9 +54,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <ul className="list nav__list-widescreen">
-        {renderNavLinks(false)}
-      </ul>
+      <ul className="list nav__list-widescreen">{renderNavLinks(false)}</ul>
 
       <button
         className="collapsible__icon"
@@ -71,10 +69,7 @@ export default function Navbar() {
         </svg>
       </button>
 
-      <ul
-        id="mobile-menu"
-        className="list nav__list collapsible__content"
-      >
+      <ul id="mobile-menu" className="list nav__list collapsible__content">
         {renderNavLinks(true)}
       </ul>
     </nav>

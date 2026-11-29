@@ -1,40 +1,34 @@
 'use client'
 
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react'
 
 type TestimonialsProps = {
-  testimonials: string[];
-};
+  testimonials: string[]
+}
 
 export default function Testimonials({ testimonials }: TestimonialsProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-    }, 15000);
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
+    }, 15000)
 
-    return () => clearInterval(interval);
-  }, [testimonials.length]);
+    return () => clearInterval(interval)
+  }, [testimonials.length])
 
   const showNextTestimonial = () =>
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
 
   const showPreviousTestimonial = () =>
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
-    );
+    setCurrentIndex((prevIndex) => (prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1))
 
   return (
     <section className="block block--grey" aria-label="Client testimonials">
       <div className="container testimonials__container">
         <h2 className="block__header">Testimonials</h2>
 
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          className="sr-only"
-        >
+        <div aria-live="polite" aria-atomic="true" className="sr-only">
           {testimonials[currentIndex]}
         </div>
 
@@ -46,9 +40,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
           {testimonials.map((testimonial, index) => (
             <p
               key={index}
-              className={`testimonial__text ${
-                index === currentIndex ? "active" : ""
-              }`}
+              className={`testimonial__text ${index === currentIndex ? 'active' : ''}`}
               data-testid={`testimonial-${index + 1}`}
               data-testimonial={index + 1}
             >
@@ -76,12 +68,10 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
             {testimonials.map((_, index) => (
               <button
                 key={index}
-                className={`testimonial-bullet ${
-                  index === currentIndex ? "active" : ""
-                }`}
+                className={`testimonial-bullet ${index === currentIndex ? 'active' : ''}`}
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to testimonial ${index + 1}`}
-                aria-current={index === currentIndex ? "true" : undefined}
+                aria-current={index === currentIndex ? 'true' : undefined}
               />
             ))}
           </div>
@@ -98,5 +88,5 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         </div>
       </div>
     </section>
-  );
+  )
 }

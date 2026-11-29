@@ -27,7 +27,13 @@ export default function About() {
       <AboutIntro />
       <TrainingSection />
       <div className="training__image" aria-hidden="true">
-        <Image src="/images/trainingxlarge.webp" alt="" fill style={{ objectFit: 'cover' }} sizes="100vw" />
+        <Image
+          src="/images/trainingxlarge.webp"
+          alt=""
+          fill
+          style={{ objectFit: 'cover' }}
+          sizes="100vw"
+        />
       </div>
       <MoreAboutMe />
     </main>

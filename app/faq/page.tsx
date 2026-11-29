@@ -40,10 +40,7 @@ export default function FAQ() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <section
-        className="block block--grey block--top-condensed"
-        aria-labelledby="faq-title"
-      >
+      <section className="block block--grey block--top-condensed" aria-labelledby="faq-title">
         <h1 id="faq-title">Frequently Asked Questions</h1>
 
         <div className="faq__list">
@@ -53,8 +50,12 @@ export default function FAQ() {
         </div>
 
         <div className="grid grid--1x2 container__buttons">
-          <LinkButton href="/" aria-label="Go to Home page">Home</LinkButton>
-          <LinkButton href="/contact" aria-label="Go to Contact page">Contact</LinkButton>
+          <LinkButton href="/" aria-label="Go to Home page">
+            Home
+          </LinkButton>
+          <LinkButton href="/contact" aria-label="Go to Contact page">
+            Contact
+          </LinkButton>
         </div>
       </section>
     </main>

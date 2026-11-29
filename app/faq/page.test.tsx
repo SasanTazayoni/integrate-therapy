@@ -6,7 +6,9 @@ import { faqData } from '@/data/faqData'
 describe('FAQ page', () => {
   test('renders page heading', () => {
     render(<FAQ />)
-    expect(screen.getByRole('heading', { level: 1, name: /frequently asked questions/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 1, name: /frequently asked questions/i }),
+    ).toBeInTheDocument()
   })
 
   test('renders all FAQ items', () => {

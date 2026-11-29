@@ -65,18 +65,12 @@ export default function Contact() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
-      <section
-        className="block block--grey block--top-condensed"
-        aria-labelledby="contact-intro"
-      >
+      <section className="block block--grey block--top-condensed" aria-labelledby="contact-intro">
         <h1 id="contact-intro">Contact Me</h1>
         <div className="container">
           <ContactCard />
 
-          <div
-            className="container--white contact__fees-card"
-            aria-labelledby="fees-section"
-          >
+          <div className="container--white contact__fees-card" aria-labelledby="fees-section">
             <h2 id="fees-section" className="block__header">
               Fees
             </h2>
@@ -93,11 +87,10 @@ export default function Contact() {
               Cancellation Policy
             </h2>
             <p>
-              Once a session is booked,{' '}
-              <strong>two working days (48 hours)</strong> notice is required
-              for cancellations. Otherwise, the full cost of the session will be
-              incurred. If you need to cancel or change an appointment, please
-              contact me with the details provided above.
+              Once a session is booked, <strong>two working days (48 hours)</strong> notice is
+              required for cancellations. Otherwise, the full cost of the session will be incurred.
+              If you need to cancel or change an appointment, please contact me with the details
+              provided above.
             </p>
           </div>
         </div>
@@ -115,10 +108,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section
-        className="block block--grey contact-map__block"
-        aria-labelledby="map-section"
-      >
+      <section className="block block--grey contact-map__block" aria-labelledby="map-section">
         <h2 id="map-section" className="block__header">
           Where to find us
         </h2>

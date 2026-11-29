@@ -1,4 +1,3 @@
-export const NAV_LINKS = ["Home", "About", "Services", "FAQ", "Contact"];
+export const NAV_LINKS = ['Home', 'About', 'Services', 'FAQ', 'Contact']
 
-export const getNavPath = (label: string) =>
-  label === "Home" ? "/" : `/${label.toLowerCase()}`;
+export const getNavPath = (label: string) => (label === 'Home' ? '/' : `/${label.toLowerCase()}`)

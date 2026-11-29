@@ -1,7 +1,7 @@
 type FAQItemProps = {
-  question: string;
-  answer: React.ReactNode;
-};
+  question: string
+  answer: React.ReactNode
+}
 
 export default function FAQItem({ question, answer }: FAQItemProps) {
   return (
@@ -17,5 +17,5 @@ export default function FAQItem({ question, answer }: FAQItemProps) {
         </dl>
       </div>
     </div>
-  );
+  )
 }

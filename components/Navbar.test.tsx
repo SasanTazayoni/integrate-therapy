@@ -1,114 +1,114 @@
-import { describe, test, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import Navbar from "./Navbar";
+import { describe, test, expect, vi, beforeEach } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import Navbar from './Navbar'
 
-let mockPathname = "/";
+let mockPathname = '/'
 
-vi.mock("next/navigation", () => ({
+vi.mock('next/navigation', () => ({
   usePathname: () => mockPathname,
-}));
+}))
 
 beforeEach(() => {
-  mockPathname = "/";
-});
+  mockPathname = '/'
+})
 
-const NAV_LINKS = ["Home", "About", "Services", "FAQ", "Contact"];
+const NAV_LINKS = ['Home', 'About', 'Services', 'FAQ', 'Contact']
 
-describe("Navbar Component", () => {
-  test("renders without crashing", () => {
-    render(<Navbar />);
+describe('Navbar Component', () => {
+  test('renders without crashing', () => {
+    render(<Navbar />)
 
-    expect(screen.getByAltText("Integrate Therapy Logo")).toBeInTheDocument();
-    expect(screen.getByText("Integrate Therapy")).toBeInTheDocument();
-
-    NAV_LINKS.forEach((label) => {
-      expect(screen.getAllByText(label).length).toBeGreaterThan(0);
-    });
-
-    expect(screen.getByRole("button", { name: /menu/i })).toBeInTheDocument();
-  });
-
-  test("has correct paths for each NavLink", () => {
-    render(<Navbar />);
+    expect(screen.getByAltText('Integrate Therapy Logo')).toBeInTheDocument()
+    expect(screen.getByText('Integrate Therapy')).toBeInTheDocument()
 
     NAV_LINKS.forEach((label) => {
-      const link = screen.getAllByText(label)[0].closest("a");
-      const expectedPath = label === "Home" ? "/" : `/${label.toLowerCase()}`;
-      expect(link).toHaveAttribute("href", expectedPath);
-    });
-  });
+      expect(screen.getAllByText(label).length).toBeGreaterThan(0)
+    })
 
-  test("toggles mobile menu when hamburger button is clicked", async () => {
-    const user = userEvent.setup();
-    render(<Navbar />);
+    expect(screen.getByRole('button', { name: /menu/i })).toBeInTheDocument()
+  })
 
-    const nav = screen.getByRole("navigation");
-    const toggleButton = screen.getByRole("button", { name: /menu/i });
-
-    expect(nav.className).not.toContain("collapsible--expanded");
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-
-    await user.click(toggleButton);
-    expect(nav.className).toContain("collapsible--expanded");
-    expect(toggleButton).toHaveAttribute("aria-expanded", "true");
-
-    await user.click(toggleButton);
-    expect(nav.className).not.toContain("collapsible--expanded");
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-  });
-
-  test("renders mobile menu links", () => {
-    render(<Navbar />);
+  test('has correct paths for each NavLink', () => {
+    render(<Navbar />)
 
     NAV_LINKS.forEach((label) => {
-      const link = screen.getByTestId(`mobile-link-${label.toLowerCase()}`);
-      expect(link).toBeInTheDocument();
-    });
-  });
+      const link = screen.getAllByText(label)[0].closest('a')
+      const expectedPath = label === 'Home' ? '/' : `/${label.toLowerCase()}`
+      expect(link).toHaveAttribute('href', expectedPath)
+    })
+  })
 
-  test("hamburger button has correct accessibility attributes", () => {
-    render(<Navbar />);
+  test('toggles mobile menu when hamburger button is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
 
-    const toggleButton = screen.getByRole("button", { name: /menu/i });
-    expect(toggleButton).toHaveAttribute("aria-controls", "mobile-menu");
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-  });
+    const nav = screen.getByRole('navigation')
+    const toggleButton = screen.getByRole('button', { name: /menu/i })
 
-  test("applies active class to link matching current pathname", () => {
-    mockPathname = "/about";
-    render(<Navbar />);
+    expect(nav.className).not.toContain('collapsible--expanded')
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
 
-    const mobileAboutLink = screen.getByTestId("mobile-link-about");
-    expect(mobileAboutLink).toHaveClass("active");
+    await user.click(toggleButton)
+    expect(nav.className).toContain('collapsible--expanded')
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
 
-    const mobileHomeLink = screen.getByTestId("mobile-link-home");
-    expect(mobileHomeLink).not.toHaveClass("active");
-  });
+    await user.click(toggleButton)
+    expect(nav.className).not.toContain('collapsible--expanded')
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+  })
 
-  test("closes mobile menu when a link is clicked", async () => {
-    const user = userEvent.setup();
-    render(<Navbar />);
+  test('renders mobile menu links', () => {
+    render(<Navbar />)
 
-    const nav = screen.getByRole("navigation");
-    const toggleButton = screen.getByRole("button", { name: /menu/i });
+    NAV_LINKS.forEach((label) => {
+      const link = screen.getByTestId(`mobile-link-${label.toLowerCase()}`)
+      expect(link).toBeInTheDocument()
+    })
+  })
 
-    await user.click(toggleButton);
-    expect(nav.className).toContain("collapsible--expanded");
+  test('hamburger button has correct accessibility attributes', () => {
+    render(<Navbar />)
 
-    await user.click(screen.getByTestId("mobile-link-home"));
-    expect(nav.className).not.toContain("collapsible--expanded");
-  });
+    const toggleButton = screen.getByRole('button', { name: /menu/i })
+    expect(toggleButton).toHaveAttribute('aria-controls', 'mobile-menu')
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
+  })
 
-  test("toggle button opens menu on Enter key", async () => {
-    const user = userEvent.setup();
-    render(<Navbar />);
+  test('applies active class to link matching current pathname', () => {
+    mockPathname = '/about'
+    render(<Navbar />)
 
-    const nav = screen.getByRole("navigation");
-    const toggleButton = screen.getByRole("button", { name: /menu/i });
+    const mobileAboutLink = screen.getByTestId('mobile-link-about')
+    expect(mobileAboutLink).toHaveClass('active')
 
-    toggleButton.focus();
-    await user.keyboard("{Enter}");
-    expect(nav.className).toContain("collapsible--expanded");
-  });
-});
+    const mobileHomeLink = screen.getByTestId('mobile-link-home')
+    expect(mobileHomeLink).not.toHaveClass('active')
+  })
+
+  test('closes mobile menu when a link is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
+
+    const nav = screen.getByRole('navigation')
+    const toggleButton = screen.getByRole('button', { name: /menu/i })
+
+    await user.click(toggleButton)
+    expect(nav.className).toContain('collapsible--expanded')
+
+    await user.click(screen.getByTestId('mobile-link-home'))
+    expect(nav.className).not.toContain('collapsible--expanded')
+  })
+
+  test('toggle button opens menu on Enter key', async () => {
+    const user = userEvent.setup()
+    render(<Navbar />)
+
+    const nav = screen.getByRole('navigation')
+    const toggleButton = screen.getByRole('button', { name: /menu/i })
+
+    toggleButton.focus()
+    await user.keyboard('{Enter}')
+    expect(nav.className).toContain('collapsible--expanded')
+  })
+})
