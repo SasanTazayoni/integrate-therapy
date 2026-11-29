@@ -1,10 +1,27 @@
 import type { Metadata } from 'next'
+import { Lora, Open_Sans } from 'next/font/google'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { SITE_URL } from '@/lib/siteConfig'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME } from '@/lib/metadata'
 import '@/styles/normalize.css'
 import '@/styles/styles.css'
+
+// Fonts are downloaded at build time and served from this site, so visitors' browsers never
+// contact Google (faster first render, and no IP addresses sent to a third party).
+// Both are variable fonts, so every weight comes from one file per style.
+const lora = Lora({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-lora',
+})
+const openSans = Open_Sans({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-open-sans',
+})
 
 // Site-wide defaults. Pages use buildMetadata() from lib/metadata.ts, which sets their full
 // title and Open Graph tags; these values only apply to pages without their own (e.g. the 404).
@@ -32,15 +49,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        />
-      </head>
+    <html lang="en" className={`${lora.variable} ${openSans.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content

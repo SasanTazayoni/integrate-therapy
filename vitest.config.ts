@@ -9,6 +9,7 @@ export default defineConfig({
     alias: {
       '@': path.resolve('./'),
       'next/image': path.resolve('./__mocks__/next-image-mock.tsx'),
+      'next/font/google': path.resolve('./__mocks__/next-font-google-mock.ts'),
     },
   },
   test: {

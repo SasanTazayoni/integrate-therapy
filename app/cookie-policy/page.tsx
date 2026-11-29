@@ -39,9 +39,10 @@ export default function CookiePolicy() {
           <section aria-labelledby="cookie-third">
             <h2 id="cookie-third">Third-party cookies</h2>
             <p>
-              This website embeds a Google Maps iframe on the Contact page. Google may set its own
-              cookies when you interact with the map. We have no control over these cookies. Please
-              refer to{' '}
+              The Contact page includes an embedded Google Map. The map loads automatically as you
+              scroll to it, and when it does your browser connects to Google, which may set its own
+              cookies and receive technical information such as your IP address. We have no control
+              over these cookies. Please refer to{' '}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
