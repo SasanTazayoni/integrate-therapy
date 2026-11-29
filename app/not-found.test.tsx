@@ -22,8 +22,7 @@ describe('404 page', () => {
   // so the background design silently disappeared.
   test('uses page and card classes that the stylesheet actually styles', () => {
     const { container } = render(<NotFound />)
-    const main = container.querySelector('main')
-    expect(main).toHaveClass('notfound-page')
+    expect(screen.getByRole('main')).toHaveClass('notfound-page')
     expect(container.querySelector('.card--narrow')).toBeInTheDocument()
     for (const className of ['notfound-page', 'card--narrow']) {
       expect(stylesheet).toMatch(new RegExp(`\\.${className}\\s*\\{`))

@@ -16,8 +16,19 @@ beforeEach(() => {
 
 const nav = () => screen.getByRole('navigation', { name: 'Main' })
 const toggle = () => screen.getByRole('button', { name: /menu/i })
-const desktopList = () => nav().querySelector('.nav__list-widescreen') as HTMLElement
-const mobileList = () => screen.getByTestId('mobile-link-home').closest('ul') as HTMLElement
+// The mobile menu is the list the menu button controls; the desktop menu is the nav's other list.
+function mobileList(): HTMLElement {
+  const list = document.getElementById(toggle().getAttribute('aria-controls') ?? '')
+  if (!list) throw new Error('mobile menu not found')
+  return list
+}
+function desktopList(): HTMLElement {
+  const list = within(nav())
+    .getAllByRole('list')
+    .find((candidate) => candidate !== mobileList())
+  if (!list) throw new Error('desktop menu not found')
+  return list
+}
 
 describe('Navbar Component', () => {
   test('is a navigation landmark named "Main"', () => {

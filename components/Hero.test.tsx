@@ -17,8 +17,9 @@ describe('Hero Component', () => {
   })
 
   test('preloads the hero background image, which is the largest image on the page', () => {
-    const { container } = render(<Hero />)
-    const image = container.querySelector('img')
+    render(<Hero />)
+    // alt="" marks the background as decorative, which gives it the presentation role.
+    const image = screen.getByRole('presentation')
     expect(image).toHaveAttribute('fetchpriority', 'high')
     expect(image).toHaveAttribute('loading', 'eager')
   })

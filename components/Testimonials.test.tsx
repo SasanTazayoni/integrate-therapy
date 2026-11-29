@@ -13,6 +13,14 @@ const activeNumber = () =>
     screen.getByTestId(`testimonial-${i + 1}`).classList.contains('active'),
   ) + 1
 
+// The screen-reader announcement area: the element in the testimonials region marked aria-live.
+function liveRegion() {
+  const region = screen.getByRole('region', { name: 'Client testimonials' })
+  const live = region.querySelector('[aria-live="polite"]')
+  if (!live) throw new Error('aria-live region not found')
+  return live
+}
+
 const advance = (ms: number) =>
   act(() => {
     vi.advanceTimersByTime(ms)
@@ -185,7 +193,7 @@ describe('Testimonials Component', () => {
     fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
     fireEvent.click(screen.getByRole('button', { name: /show previous testimonial/i }))
     advance(ROTATION_INTERVAL_MS)
-    expect(document.querySelector("[aria-live='polite']")).toBeEmptyDOMElement()
+    expect(liveRegion()).toBeEmptyDOMElement()
   })
 
   test('clears its timer on unmount', () => {
@@ -198,15 +206,12 @@ describe('Testimonials Component', () => {
 
   test('aria-live region contains current testimonial text', () => {
     render(<Testimonials testimonials={sampleTestimonials} />)
-    const liveRegion = document.querySelector("[aria-live='polite']")
-    expect(liveRegion).toBeInTheDocument()
-    expect(liveRegion).toHaveTextContent(sampleTestimonials[0])
+    expect(liveRegion()).toHaveTextContent(sampleTestimonials[0])
   })
 
   test('aria-live region updates on navigation', () => {
     render(<Testimonials testimonials={sampleTestimonials} />)
     fireEvent.click(screen.getByRole('button', { name: /show next testimonial/i }))
-    const liveRegion = document.querySelector("[aria-live='polite']")
-    expect(liveRegion).toHaveTextContent(sampleTestimonials[1])
+    expect(liveRegion()).toHaveTextContent(sampleTestimonials[1])
   })
 })

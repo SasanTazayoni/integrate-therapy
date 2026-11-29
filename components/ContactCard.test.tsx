@@ -46,8 +46,7 @@ describe('ContactCard Component', () => {
 
   test('lists every set of office hours from the site config', () => {
     render(<ContactCard />)
-    const heading = screen.getByRole('heading', { name: /office hours/i })
-    const list = heading.nextElementSibling as HTMLElement
+    const list = within(screen.getByTestId('contact-card')).getByRole('list')
     const items = within(list)
       .getAllByRole('listitem')
       .map((item) => item.textContent)
