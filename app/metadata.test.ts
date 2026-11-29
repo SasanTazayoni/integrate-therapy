@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import type { Metadata } from 'next'
 import { OG_IMAGE, SITE_NAME, buildMetadata } from '@/lib/metadata'
+import { SITE_URL } from '@/lib/siteConfig'
 import { metadata as home } from './page'
 import { metadata as about } from './about/page'
 import { metadata as services } from './services/page'
@@ -64,7 +65,7 @@ describe('site metadata', () => {
   })
 
   test('layout sets metadataBase so relative URLs resolve to the live domain', () => {
-    expect(layout.metadataBase?.toString()).toBe('https://integratetherapy.co.uk/')
+    expect(layout.metadataBase?.toString()).toBe(new URL(SITE_URL).toString())
   })
 
   test('OG image uses the 1200x630 size social platforms expect', () => {
