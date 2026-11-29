@@ -15,7 +15,6 @@ describe('security headers', () => {
   })
 
   test.each([
-    ['X-Frame-Options', 'DENY'],
     ['X-Content-Type-Options', 'nosniff'],
     ['Referrer-Policy', 'strict-origin-when-cross-origin'],
   ])('sends %s: %s', (key, value) => {
@@ -41,7 +40,9 @@ describe('Content-Security-Policy keeps the site working', () => {
     expect(directive('font-src')).toBe("font-src 'self'")
   })
 
-  test('forbids other sites from framing these pages', () => {
-    expect(directive('frame-ancestors')).toBe("frame-ancestors 'none'")
+  // Framing is allowed on purpose so tools like Am I Responsive can display the site.
+  test('lets other sites frame these pages', () => {
+    expect(directive('frame-ancestors')).toBeUndefined()
+    expect(SECURITY_HEADERS.map((h) => h.key)).not.toContain('X-Frame-Options')
   })
 })

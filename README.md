@@ -189,7 +189,7 @@ The wireframes do not fully correspond with the end product due to multiple chan
   - `sitemap.xml`, `robots.txt` and a web manifest are generated from the app.
   - Structured data describes the practice (address, opening hours, contact details) on the Contact page and the questions on the FAQ page.
 
-- Security: the site sends security headers on every response (set in `next.config.ts`): it can't be embedded in other sites' frames, the browser is told not to guess file types, referrer information is limited, camera/microphone/location access is disabled, and the framework isn't advertised. A Content-Security-Policy is included in report-only mode, so browsers report anything outside its allowlist without blocking it.
+- Security: the site sends security headers on every response (set in `next.config.ts`): the browser is told not to guess file types, referrer information is limited, camera/microphone/location access is disabled, and the framework isn't advertised. A Content-Security-Policy is included in report-only mode, so browsers report anything outside its allowlist without blocking it.
 
 ### Future features
 
