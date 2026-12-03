@@ -1,5 +1,6 @@
+import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '@/lib/siteConfig'
+import { ADDRESS_ONE_LINE, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from '@/lib/siteConfig'
 
 export const metadata = buildMetadata({
   title: 'Privacy Policy and Your Data Rights',
@@ -17,12 +18,18 @@ export default function PrivacyPolicy() {
       >
         <div className="container">
           <h1 id="privacy-title">Privacy Policy</h1>
+          <p>Last updated: 3 December 2026</p>
           <p>
             This privacy notice tells you what to expect us to do with your personal information.
+            Integrate Therapy is run by Simon Jake Burgess, who is the data controller responsible
+            for your personal information.
           </p>
 
           <section aria-labelledby="contact-details">
             <h2 id="contact-details">Contact details</h2>
+            <p>
+              <strong>Address:</strong> {ADDRESS_ONE_LINE}
+            </p>
             <p>
               <strong>Telephone:</strong> {CONTACT_PHONE_DISPLAY}
             </p>
@@ -34,25 +41,36 @@ export default function PrivacyPolicy() {
           <section aria-labelledby="what-we-collect">
             <h2 id="what-we-collect">What information we collect, use, and why</h2>
             <p>
-              We collect or use the following information to provide patient care, services and
-              other goods:
+              When you contact us through the website contact form, by email or by phone, we collect
+              the following information so we can respond to your enquiry:
             </p>
             <ul>
-              <li>Name, address and contact details</li>
+              <li>Your name, email address and phone number</li>
+              <li>Anything you choose to tell us in your enquiry</li>
+            </ul>
+            <p>If you become a client, we also collect the following to provide therapy:</p>
+            <ul>
+              <li>Your address</li>
               <li>Gender</li>
               <li>Date of birth</li>
+              <li>Records of your sessions and payments</li>
             </ul>
             <p>
-              We also collect the following special category information to provide patient care,
-              services and other goods. This information is subject to additional protection due to
-              its sensitive nature:
+              We also collect the following special category information to provide therapy. This
+              information is subject to additional protection due to its sensitive nature:
             </p>
             <ul>
               <li>
-                Health information (including medical conditions, allergies, medical requirements
-                and medical history)
+                Health information, including your mental and physical health, medical history and
+                anything you share in sessions or in the questionnaires you complete. If you include
+                health information in an enquiry, we will treat it in the same way.
               </li>
             </ul>
+            <p>
+              When you visit this website, our hosting provider automatically processes technical
+              information such as your IP address and browser type so it can deliver the site and
+              keep it secure.
+            </p>
           </section>
 
           <section aria-labelledby="lawful-bases">
@@ -85,7 +103,8 @@ export default function PrivacyPolicy() {
               </li>
               <li>
                 <strong>Your right to rectification</strong> — You have the right to ask us to
-                correct or delete personal information you think is inaccurate or incomplete.
+                correct personal information you think is inaccurate, and to complete information
+                you think is incomplete.
               </li>
               <li>
                 <strong>Your right to erasure</strong> — You have the right to ask us to delete your
@@ -119,20 +138,58 @@ export default function PrivacyPolicy() {
 
             <h3>Our lawful bases for the collection and use of your data</h3>
             <p>
-              Our lawful bases for collecting or using personal information to provide patient care,
-              services and other goods are:
+              Our lawful bases for collecting or using personal information to provide therapy
+              services are:
             </p>
             <ul>
               <li>
-                <strong>Consent</strong> — we have permission from you after we gave you all the
-                relevant information. All of your data protection rights may apply, except the right
-                to object. To be clear, you do have the right to withdraw your consent at any time.
+                <strong>Contract</strong> — we need the information to respond to your enquiry,
+                arrange your sessions and provide the therapy you have agreed to. All of your data
+                protection rights may apply, except the right to object.
+              </li>
+              <li>
+                <strong>Legal obligation</strong> — we have to collect or keep the information to
+                comply with the law, for example keeping financial records or responding to a court
+                order. All of your data protection rights may apply, except the right to erasure,
+                the right to object and the right to data portability.
               </li>
               <li>
                 <strong>Vital interests</strong> — collecting or using the information is needed
                 when someone&apos;s physical or mental health or wellbeing is at urgent or serious
                 risk. All of your data protection rights may apply, except the right to object and
                 the right to portability.
+              </li>
+              <li>
+                <strong>Consent</strong> — where we ask for your permission for something specific,
+                such as contacting your GP or another professional involved in your care. All of
+                your data protection rights may apply, except the right to object. You can withdraw
+                your consent at any time.
+              </li>
+            </ul>
+
+            <h3>Our conditions for using health information</h3>
+            <p>
+              Because health information is special category data, we also need a condition under
+              Article 9 of the UK GDPR. We rely on:
+            </p>
+            <ul>
+              <li>
+                <strong>Health or social care</strong> — the information is needed to provide
+                therapy and is handled by a professional who owes you a duty of confidentiality
+                (Article 9(2)(h) UK GDPR and Schedule 1, Part 1, paragraph 2 of the Data Protection
+                Act 2018).
+              </li>
+              <li>
+                <strong>Vital interests</strong> — where someone&apos;s life or safety is at risk
+                and they are unable to give consent (Article 9(2)(c)).
+              </li>
+              <li>
+                <strong>Legal claims</strong> — where we need to keep or use records to establish,
+                exercise or defend legal claims (Article 9(2)(f)).
+              </li>
+              <li>
+                <strong>Explicit consent</strong> — where we ask for your permission for something
+                specific, such as contacting your GP (Article 9(2)(a)).
               </li>
             </ul>
           </section>
@@ -151,6 +208,25 @@ export default function PrivacyPolicy() {
               <strong>Formspree</strong> — This data processor does the following activities for us:
               They receive and store customer enquiry submissions made through our website contact
               form.
+            </p>
+            <p>
+              <strong>Vercel</strong> — This data processor does the following activities for us:
+              They host this website and process technical information, such as your IP address,
+              when you visit it.
+            </p>
+            <p>
+              Formspree and Vercel are based in the United States, so information they handle for us
+              may be transferred outside the UK. These transfers are protected by the safeguards UK
+              data protection law requires, such as the UK–US data bridge or contractual clauses
+              approved by the ICO.
+            </p>
+
+            <h3>Other organisations</h3>
+            <p>
+              <strong>Google</strong> — The map on our Contact page is provided by Google. When it
+              loads, your browser connects to Google, which receives technical information such as
+              your IP address. Google is responsible for how it uses this information. See our{' '}
+              <Link href="/cookie-policy">Cookie Policy</Link> for more details.
             </p>
           </section>
 

@@ -1,5 +1,7 @@
 import { buildMetadata } from '@/lib/metadata'
 import {
+  ADDRESS_ONE_LINE,
+  ASSESSMENT_LENGTH_MINUTES,
   CANCELLATION_NOTICE,
   CANCELLATION_NOTICE_HOURS,
   CONTACT_EMAIL,
@@ -23,6 +25,7 @@ export default function Terms() {
       >
         <div className="container">
           <h1 id="terms-title">Terms &amp; Conditions</h1>
+          <p>Last updated: 3 December 2026</p>
           <p>
             These terms and conditions govern the provision of psychotherapy services by Simon Jake
             Burgess, trading as Integrate Therapy (<strong>&quot;the Therapist&quot;</strong>). By
@@ -34,7 +37,8 @@ export default function Terms() {
             <p>
               Integrate Therapy provides individual psychotherapy sessions delivered either in
               person or online via a secure video platform. Sessions are {SESSION_LENGTH_MINUTES}{' '}
-              minutes in duration.
+              minutes in duration. Your first appointment is an initial assessment lasting{' '}
+              {ASSESSMENT_LENGTH_MINUTES} minutes.
             </p>
           </section>
 
@@ -42,7 +46,8 @@ export default function Terms() {
             <h2 id="terms-fees">Fees</h2>
             <p>
               The fee for an individual session is <strong>{SESSION_FEE}</strong>. Payment is due at
-              the end of each session and can be made by bank transfer or card.
+              the end of each session and can be made by bank transfer or card. A concessionary rate
+              may be agreed in cases of genuine financial difficulty.
             </p>
             <p>
               Fees are subject to review. You will be given a minimum of one month&apos;s notice of
@@ -55,7 +60,7 @@ export default function Terms() {
             <p>
               If you need to cancel or reschedule a session, please provide at least{' '}
               <strong>{CANCELLATION_NOTICE}</strong> notice. Cancellations made with less than{' '}
-              {CANCELLATION_NOTICE_HOURS} hours notice will be charged the full session fee.
+              {CANCELLATION_NOTICE_HOURS} hours&apos; notice will be charged the full session fee.
             </p>
             <p>
               In the event that the Therapist needs to cancel a session, you will be notified as
@@ -90,7 +95,8 @@ export default function Terms() {
             </p>
             <p>
               Therapy is not a crisis service. If you are in immediate danger or require urgent
-              support, please contact your GP, call 999, or contact the Samaritans on{' '}
+              support, please call 999 or go to A&amp;E. You can also call NHS 111 and select the
+              mental health option, contact your GP, or call the Samaritans on{' '}
               <strong>116 123</strong>.
             </p>
           </section>
@@ -124,7 +130,8 @@ export default function Terms() {
             <h2 id="terms-governing">Governing Law</h2>
             <p>
               These terms are governed by the laws of England and Wales. Any disputes will be
-              subject to the exclusive jurisdiction of the courts of England and Wales.
+              subject to the jurisdiction of the courts of England and Wales. If you live in
+              Scotland or Northern Ireland, you may also bring proceedings in your local courts.
             </p>
           </section>
 
@@ -132,7 +139,8 @@ export default function Terms() {
             <h2 id="terms-contact">Contact</h2>
             <p>
               If you have any questions about these terms, please contact us at{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or write to Integrate Therapy,{' '}
+              {ADDRESS_ONE_LINE}.
             </p>
           </section>
         </div>

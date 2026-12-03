@@ -22,7 +22,7 @@ describe('Terms & Conditions page', () => {
     expect(text).toContain(`The fee for an individual session is ${SESSION_FEE}.`)
     expect(text).toContain(`Sessions are ${SESSION_LENGTH_MINUTES} minutes in duration.`)
     expect(text).toContain(`please provide at least ${CANCELLATION_NOTICE} notice`)
-    expect(text).toContain(`less than ${CANCELLATION_NOTICE_HOURS} hours notice`)
+    expect(text).toContain(`less than ${CANCELLATION_NOTICE_HOURS} hours' notice`)
   })
 
   test('links to the contact email', () => {

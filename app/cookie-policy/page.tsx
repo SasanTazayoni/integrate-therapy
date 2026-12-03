@@ -17,6 +17,7 @@ export default function CookiePolicy() {
       >
         <div className="container">
           <h1 id="cookie-title">Cookie Policy</h1>
+          <p>Last updated: 3 December 2026</p>
           <p>This policy explains how Integrate Therapy uses cookies on this website.</p>
 
           <section aria-labelledby="cookie-what">
@@ -49,6 +50,19 @@ export default function CookiePolicy() {
                 rel="noopener noreferrer"
               >
                 Google&apos;s Privacy Policy
+              </a>{' '}
+              for more information.
+            </p>
+            <p>
+              When you submit the contact form, your enquiry is sent to Formspree, our form
+              provider, and your browser briefly visits their website. Formspree may set its own
+              cookies or run a spam check at that point. Please refer to{' '}
+              <a
+                href="https://formspree.io/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Formspree&apos;s Privacy Policy
               </a>{' '}
               for more information.
             </p>
