@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       >
         <div className="container">
           <h1 id="privacy-title">Privacy Policy</h1>
-          <p>Last updated: 3 December 2026</p>
+          <p>Last updated: 9 December 2026</p>
           <p>
             This privacy notice tells you what to expect us to do with your personal information.
             Integrate Therapy is run by Simon Jake Burgess, who is the data controller responsible
@@ -66,6 +66,12 @@ export default function PrivacyPolicy() {
                 health information in an enquiry, we will treat it in the same way.
               </li>
             </ul>
+            <p>
+              If we send you questionnaires to complete online, we store your email address, name,
+              date of birth and your questionnaire scores. Your individual answers are scored when
+              you submit them and are not kept. Questionnaire links are personal to you and expire
+              after 14 days.
+            </p>
             <p>
               When you visit this website, our hosting provider automatically processes technical
               information such as your IP address and browser type so it can deliver the site and
@@ -215,10 +221,23 @@ export default function PrivacyPolicy() {
               when you visit it.
             </p>
             <p>
-              Formspree and Vercel are based in the United States, so information they handle for us
-              may be transferred outside the UK. These transfers are protected by the safeguards UK
-              data protection law requires, such as the UK–US data bridge or contractual clauses
-              approved by the ICO.
+              <strong>Render</strong> — This data processor does the following activities for us:
+              They host the system you use to complete questionnaires online.
+            </p>
+            <p>
+              <strong>Neon</strong> — This data processor does the following activities for us: They
+              store the details and questionnaire scores held in that system.
+            </p>
+            <p>
+              <strong>Resend</strong> — This data processor does the following activities for us:
+              They send the emails containing your questionnaire links, so they receive your name
+              and email address.
+            </p>
+            <p>
+              Formspree, Vercel, Render, Neon and Resend are based in the United States, so
+              information they handle for us may be transferred outside the UK. These transfers are
+              protected by the safeguards UK data protection law requires, such as the UK–US data
+              bridge or contractual clauses approved by the ICO.
             </p>
 
             <h3>Other organisations</h3>
@@ -236,6 +255,11 @@ export default function PrivacyPolicy() {
               We retain personal information and clinical records for 7 years after the end of
               therapy, in line with BACP guidance and the UK limitation period for legal claims.
               After this period, records are securely deleted or destroyed.
+            </p>
+            <p>
+              Your details and questionnaire scores held in our online questionnaire system are
+              deleted automatically one year after you stop being an active client, or sooner if you
+              ask us to delete them.
             </p>
           </section>
 

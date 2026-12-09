@@ -35,6 +35,27 @@ describe('Privacy Policy page', () => {
     expect(container).toHaveTextContent(/Formspree.*contact form/)
   })
 
+  test('names the processors behind the online questionnaires', () => {
+    const { container } = render(<PrivacyPolicy />)
+    expect(container).toHaveTextContent(/Render.*questionnaires online/)
+    expect(container).toHaveTextContent(/Neon.*questionnaire scores/)
+    expect(container).toHaveTextContent(/Resend.*questionnaire links/)
+    expect(container).toHaveTextContent(
+      'Formspree, Vercel, Render, Neon and Resend are based in the United States',
+    )
+  })
+
+  test('explains what the online questionnaires keep and for how long', () => {
+    const { container } = render(<PrivacyPolicy />)
+    expect(container).toHaveTextContent(
+      'Your individual answers are scored when you submit them and are not kept',
+    )
+    expect(container).toHaveTextContent('expire after 14 days')
+    expect(container).toHaveTextContent(
+      'deleted automatically one year after you stop being an active client',
+    )
+  })
+
   test('links to the ICO, opening safely in a new tab', () => {
     render(<PrivacyPolicy />)
     const icoLinks = screen
